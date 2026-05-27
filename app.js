@@ -134,17 +134,20 @@ function genMomentsXHS(data) {
   var price = pick(data, 'price', '');
 
   var lines = [];
-  lines.push('姐妹们！发现一家宝藏画室 ' + name + '！');
+  lines.push('🎨 小可爱们又在认真画画了！');
   lines.push('');
-  lines.push('最近给娃报了一个「' + course + '」，真的超出预期！');
+  lines.push(name + ' 的 ' + course + '真的超出预期');
   if (has(data, 'highlights')) lines.push(pick(data, 'highlights', ''));
-  lines.push('老师特别有耐心，不是那种应付式的教学，是真的在启发孩子的创造力和审美 ' + (Math.random() > 0.5 ? '✨' : ''));
+  lines.push('不是套路化的教学，是真的在启发创造力 max！');
   lines.push('');
-  lines.push('每次下课孩子都舍不得走，回家还会主动画给我们看，老母亲很欣慰 ' + (Math.random() > 0.5 ? '🥹' : ''));
-  if (price) lines.push('而且现在 ' + price + '，性价比真的很高！');
-  if (has(data, 'freeTrial')) lines.push('可以先约免费试听课，试试看再说～');
+  lines.push('每次下课崽崽们都不想走');
+  lines.push('回家还主动画给爸爸妈妈看');
+  lines.push('这种自驱力才是学画画真正的收获吧');
+  if (price) lines.push('');
+  if (price) lines.push(price + '！真的超值');
+  if (has(data, 'freeTrial')) lines.push('可以先约免费试听课感受一下～');
   lines.push('');
-  if (has(data, 'contact')) lines.push('想了解的姐妹私信我，我把老师联系方式发你 ' + (Math.random() > 0.5 ? '💌' : ''));
+  if (has(data, 'contact')) lines.push('感兴趣的宝子私信我 ' + (Math.random() > 0.5 ? '💌' : '✨'));
 
   return lines.join('\n');
 }
@@ -186,20 +189,21 @@ function genXHSTitlesProfessional(data) {
 function genXHSTitlesXHS(data) {
   var name = pick(data, 'studioName', '这家画室');
   var course = pick(data, 'courseName', '美术课');
-  var age = pick(data, 'ageRange', '娃');
-  var price = pick(data, 'price', '价格美丽');
+  var age = pick(data, 'ageRange', '崽崽');
+  var price = pick(data, 'price', '超值');
   var s = scenarioCtx(data);
 
   return [
-    '绝了！' + name + '的' + course + '，' + age + '学完变化太大了',
-    '挖到宝了 ' + name + '的' + course + '也太香了吧',
+    '🎨 绝了！' + name + '的' + course + '也太香了吧',
+    '看看小可爱们画画有多认真 👀',
     '后悔没早点报！' + name + '的画画课真的可',
     '这个' + course + '直接冲！' + price,
     '闺蜜推荐的画室绝了，' + age + '学得停不下来',
-    s.season + '给娃安排了' + course + '，太值了！',
+    s.season + '给娃安排了' + course + '，真香！',
     '求求了，家长们都去看看' + name + '的试听课',
-    '一节课就爱上了 ' + name + '的' + course + '实录',
+    '一节课就爱上 ' + name + '的' + course + ' 🎨',
     '家有' + age + '的看过来，这个画室真的不一样',
+    '创造力 max 的崽崽们在画画 🎨',
   ];
 }
 
@@ -266,7 +270,7 @@ function genXHSBodyXHS(data) {
   var s = scenarioCtx(data);
   var name = pick(data, 'studioName', '这家画室');
   var course = pick(data, 'courseName', '美术课');
-  var age = pick(data, 'ageRange', '娃');
+  var age = pick(data, 'ageRange', '小朋友');
   var price = pick(data, 'price', '');
   var addr = pick(data, 'address', '');
   var trial = has(data, 'freeTrial');
@@ -275,22 +279,23 @@ function genXHSBodyXHS(data) {
   var e = function() { return emojis[Math.floor(Math.random() * emojis.length)]; };
 
   var lines = [];
-  lines.push('哈喽宝子们 ' + e());
+  lines.push('🎨 必须安利 ' + name + ' 的 ' + course + '！');
   lines.push('');
-  lines.push('今天必须给大家安利一下 ' + name + ' 的 ' + course + '！');
+  lines.push('适合年龄：' + age);
+  if (has(data, 'schedule')) lines.push('上课时间：' + pick(data, 'schedule', ''));
+  if (has(data, 'highlights')) lines.push('亮点：' + pick(data, 'highlights', ''));
   lines.push('');
-  lines.push(e() + ' 适合年龄：' + age);
-  if (has(data, 'schedule')) lines.push(e() + ' 上课时间：' + pick(data, 'schedule', ''));
-  if (has(data, 'highlights')) lines.push(e() + ' 亮点：' + pick(data, 'highlights', ''));
+  lines.push('老师太会教了！');
+  lines.push('不是让孩子照着画');
+  lines.push('而是引导崽崽们自己去观察、去想象');
+  lines.push('每节课的作品都不一样');
+  lines.push('能看出来孩子真的有在思考 ' + e());
   lines.push('');
-  lines.push('带娃上了一个月，最大的感受就是——老师太会教了！不是那种让孩子照着画的模式，而是引导孩子自己去观察、去想象。每节课的作品都不一样，能看出来孩子真的有在思考。');
+  if (price) lines.push('价格：' + price + '！');
+  if (trial) lines.push('支持免费试听！先体验再决定');
+  if (addr) lines.push('地址：' + addr);
   lines.push('');
-  if (price) lines.push(e() + ' 价格：' + price);
-  if (trial) lines.push(e() + ' 支持免费试听！先体验再决定');
-  if (addr) lines.push(e() + ' 地址：' + addr);
-  lines.push('');
-  lines.push('真心觉得好的画室值得被更多人看到 ' + e());
-  if (has(data, 'contact')) lines.push('感兴趣的宝子可以戳我，帮你们约试听～');
+  lines.push('好的画室值得被更多家长看到 ' + e());
   lines.push('');
   lines.push(s.tag + ' #画室推荐 #儿童美育');
 
@@ -430,14 +435,14 @@ function genWorkShowGentle(data) {
   var age = pick(data, 'ageRange', '小朋友');
 
   var lines = [];
-  lines.push('这是' + name + '的孩子们最近的作品。');
+  lines.push('这是' + name + '小可爱们最近的作品 🎨');
   lines.push('');
   lines.push('年龄：' + age);
   if (has(data, 'courseType')) lines.push('课程：' + pick(data, 'courseType', ''));
   lines.push('');
-  lines.push('同一节课，同一个主题，每个孩子画出来的都不一样。有的色彩大胆，有的线条细腻，有的构图出人意料——这就是我们最珍惜的东西：每个孩子自己的表达。');
+  lines.push('同一节课，同一个主题，每个崽崽画出来的都不一样。有的色彩大胆，有的线条细腻，有的构图出人意料——这就是我们最珍惜的东西：每个孩子自己的表达。');
   lines.push('');
-  lines.push('每节课结束后，孩子们都会把自己的作品带回家。从第一幅到第十幅，你能清楚地看到他们的成长轨迹。那种变化，比任何语言都有说服力。');
+  lines.push('每节课结束，孩子们都把作品带回家。从第一幅到第十幅，你能清楚看到他们的成长轨迹。那种变化，比任何语言都有说服力。');
   lines.push('');
   if (has(data, 'contact')) lines.push('想了解课程的家长，欢迎联系我们：' + pick(data, 'contact', ''));
 
@@ -475,15 +480,19 @@ function genWorkShowXHS(data) {
   var e = function() { return emojis[Math.floor(Math.random() * emojis.length)]; };
 
   var lines = [];
-  lines.push('来看看' + name + '小学员们的作品！' + e());
+  lines.push('🎨 小可爱们的作品又来啦！' + e());
   lines.push('');
-  lines.push('这些作品来自 ' + age + ' 的孩子，学的都是 ' + course + (has(data, 'courseType') ? '（' + pick(data, 'courseType', '') + '）' : '') + '。');
+  lines.push(age + ' 的崽崽们，' + course + (has(data, 'courseType') ? '（' + pick(data, 'courseType', '') + '）' : ''));
   lines.push('');
-  lines.push('说真的，每次看到孩子们的作品我都觉得好惊喜！同样的主题，每个孩子都有自己的理解和表达方式，完全不是千篇一律的流水线作品。');
+  lines.push('每次看作品都觉得好惊喜');
+  lines.push('同样主题每个孩子都不一样');
+  lines.push('完全不是流水线出来的东西');
   lines.push('');
-  lines.push('有些孩子刚来的时候连笔都不敢下，现在已经能独立完成一幅完整的作品了。这种变化，不是一两天的事，但是坚持下去，一定看得到。');
+  lines.push('有些崽崽刚来连笔都不敢下');
+  lines.push('现在能独立完成一幅完整作品');
+  lines.push('这种进步真的看得到！');
   lines.push('');
-  if (has(data, 'freeTrial')) lines.push('如果也想让孩子来试试，可以约免费试听课哦～');
+  if (has(data, 'freeTrial')) lines.push('想让孩子也来试试？约免费试听课～');
   if (has(data, 'contact')) lines.push('私信我了解更多：' + pick(data, 'contact', ''));
   lines.push('');
   lines.push('#少儿美术 #画画 #学员作品 #' + pick(data, 'courseType', '儿童画'));
@@ -550,7 +559,7 @@ function genParentFeedbackXHS(data) {
 
 /* -------- 2. 朋友圈作品展示 -------- */
 function genArtworkMomentsGentle(data) {
-  var age = pick(data, 'childAge', '小朋友');
+  var age = pick(data, 'childAge', '小可爱');
   var courseType = pick(data, 'artworkCourseType', '美术课');
   var theme = pick(data, 'artworkTheme', '作品');
   var highlights = pick(data, 'artworkHighlights', '');
@@ -558,10 +567,10 @@ function genArtworkMomentsGentle(data) {
   var name = pick(data, 'studioName', '画室');
 
   var lines = [];
-  lines.push('今天' + age + '的作品「' + theme + '」');
+  lines.push('🎨 ' + age + '的作品「' + theme + '」');
   lines.push('');
-  if (highlights) lines.push(highlights + '。');
-  lines.push('每次看到孩子们专注画画的样子，就觉得这份工作特别有意义。');
+  if (highlights) lines.push(highlights);
+  lines.push('看崽崽们专注画画的样子，真的觉得这份工作太有意义了！');
   if (hasCTA && name) lines.push('');
   if (hasCTA && name) lines.push('—— ' + name);
 
@@ -588,18 +597,18 @@ function genArtworkMomentsProfessional(data) {
 }
 
 function genArtworkMomentsXHS(data) {
-  var age = pick(data, 'childAge', '宝贝');
+  var age = pick(data, 'childAge', '崽崽');
   var courseType = pick(data, 'artworkCourseType', '画画');
   var theme = pick(data, 'artworkTheme', '作品');
   var highlights = pick(data, 'artworkHighlights', '');
   var hasCTA = has(data, 'artworkHasCTA');
 
   var lines = [];
-  lines.push(age + '的' + courseType + '作品「' + theme + '」来啦～');
+  lines.push('🎨 ' + age + '的' + courseType + '作品「' + theme + '」来啦！');
   lines.push('');
-  if (highlights) lines.push('' + highlights);
-  lines.push('这色彩感也太好了吧！');
-  if (hasCTA) lines.push('想让孩子也来体验的可私信我约试听～');
+  if (highlights) lines.push(highlights);
+  lines.push('色彩感也太好了吧！');
+  if (hasCTA) lines.push('想让孩子也来体验？私信约试听～');
 
   return lines.join('\n');
 }
@@ -666,17 +675,18 @@ function genArtworkXHSXHS(data) {
   var name = pick(data, 'studioName', '宝藏画室');
 
   var lines = [];
-  lines.push('被' + age + '的作品惊艳到了！');
+  lines.push('🎨 被' + age + '的作品惊艳到了！');
   lines.push('');
-  lines.push('作品：「' + theme + '」');
-  lines.push('课程：' + courseType + ' @ ' + name);
-  if (highlights) lines.push('亮点：' + highlights);
+  lines.push('「' + theme + '」');
+  lines.push(courseType + ' @ ' + name);
+  if (highlights) lines.push(highlights);
   lines.push('');
-  lines.push('这构图和配色真的绝，完全不像这个年龄能画出来的！');
+  lines.push('这构图配色真的绝！');
+  lines.push('完全不像这个年龄能画出来的');
   lines.push('');
-  lines.push('果然好老师 + 孩子的天赋 = 无限可能 ' + (Math.random() > 0.5 ? '✨' : '🎨'));
+  lines.push('好老师 + 崽崽的天赋 = 无限可能 ' + (Math.random() > 0.5 ? '✨' : '🎨'));
   if (hasCTA) lines.push('');
-  if (hasCTA) lines.push('想知道孩子适不适合学画画？来试一节就知道了～私信我约课！');
+  if (hasCTA) lines.push('想知道孩子适不适合？来试一节就知道了～私信约课！');
   lines.push('');
   lines.push('#少儿美术 #' + courseType + ' #儿童画 #画室推荐');
 
@@ -1085,12 +1095,27 @@ var UI = {
 
   switchTab: function(name) {
     this.currentTab = name;
+    var self = this;
     document.querySelectorAll('.tab-item').forEach(function(t) {
       t.classList.toggle('active', t.dataset.tab === name);
     });
     document.querySelectorAll('.page').forEach(function(p) {
       p.classList.toggle('active', p.id === 'page-' + name);
     });
+
+    // 顶部导航栏更新
+    var backBtn = document.getElementById('topBackBtn');
+    var titleEl = document.getElementById('topTitle');
+    var titles = { dashboard: '画室招生运营助手', generate: '文案工具', artwork: '作品转文案', profile: '我的' };
+    titleEl.textContent = titles[name] || '画室招生运营助手';
+
+    if (name === 'dashboard') {
+      backBtn.style.display = 'none';
+    } else {
+      backBtn.style.display = '';
+      backBtn.onclick = function() { self.switchTab('dashboard'); };
+    }
+
     if (name === 'dashboard') this.renderDashboard();
     if (name === 'profile') { this.loadProfileIntoForm(); this.renderHistory(); }
     window.scrollTo({ top: 0, behavior: 'smooth' });
