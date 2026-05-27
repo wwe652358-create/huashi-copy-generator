@@ -1,12 +1,12 @@
 /* ===================================================================
-   画室招生文案生成器 — app.js
+   画室招生运营助手 V2 — app.js
    =================================================================== */
 
 // ==============================
-// 一、场景描述词库
+// 一、场景描述词库（V1 保留）
 // ==============================
 
-const SCENE_CONTEXT = {
+var SCENE_CONTEXT = {
   '春季班招生': {
     season: '春天', mood: '万物复苏，创意萌芽的好时节',
     hook: '春天是孩子想象力的播种季',
@@ -57,10 +57,6 @@ const SCENE_CONTEXT = {
   },
 };
 
-// ==============================
-// 二、模板引擎
-// ==============================
-
 function pick(data, field, fallback) {
   return (data[field] && data[field].trim()) || fallback;
 }
@@ -73,17 +69,21 @@ function scenarioCtx(data) {
   return SCENE_CONTEXT[data.scenario] || SCENE_CONTEXT['春季班招生'];
 }
 
-/* ---------- 朋友圈文案 ---------- */
-function genMomentsGentle(data) {
-  const s = scenarioCtx(data);
-  const name = pick(data, 'studioName', '我们画室');
-  const course = pick(data, 'courseName', '美术课');
-  const age = pick(data, 'ageRange', '4-12 岁');
-  const addr = pick(data, 'address', '');
-  const price = pick(data, 'price', '');
-  const trial = has(data, 'freeTrial');
 
-  const lines = [];
+// ==============================
+// 二、模板引擎 — 场景生成（V1 保留 18 个模板函数）
+// ==============================
+
+function genMomentsGentle(data) {
+  var s = scenarioCtx(data);
+  var name = pick(data, 'studioName', '我们画室');
+  var course = pick(data, 'courseName', '美术课');
+  var age = pick(data, 'ageRange', '4-12 岁');
+  var addr = pick(data, 'address', '');
+  var price = pick(data, 'price', '');
+  var trial = has(data, 'freeTrial');
+
+  var lines = [];
   lines.push(s.hook + '。');
   lines.push('');
   if (s.season) lines.push(s.season + '来了，' + s.mood + '。');
@@ -103,14 +103,14 @@ function genMomentsGentle(data) {
 }
 
 function genMomentsProfessional(data) {
-  const s = scenarioCtx(data);
-  const name = pick(data, 'studioName', '本画室');
-  const course = pick(data, 'courseName', '美术课程');
-  const age = pick(data, 'ageRange', '适龄儿童');
-  const price = pick(data, 'price', '');
-  const addr = pick(data, 'address', '');
+  var s = scenarioCtx(data);
+  var name = pick(data, 'studioName', '本画室');
+  var course = pick(data, 'courseName', '美术课程');
+  var age = pick(data, 'ageRange', '适龄儿童');
+  var price = pick(data, 'price', '');
+  var addr = pick(data, 'address', '');
 
-  const lines = [];
+  var lines = [];
   lines.push('【招生通知】' + name + ' · ' + course);
   lines.push('');
   lines.push('招生对象：' + age);
@@ -128,12 +128,12 @@ function genMomentsProfessional(data) {
 }
 
 function genMomentsXHS(data) {
-  const s = scenarioCtx(data);
-  const name = pick(data, 'studioName', '我们画室');
-  const course = pick(data, 'courseName', '美术课');
-  const price = pick(data, 'price', '');
+  var s = scenarioCtx(data);
+  var name = pick(data, 'studioName', '我们画室');
+  var course = pick(data, 'courseName', '美术课');
+  var price = pick(data, 'price', '');
 
-  const lines = [];
+  var lines = [];
   lines.push('姐妹们！发现一家宝藏画室 ' + name + '！');
   lines.push('');
   lines.push('最近给娃报了一个「' + course + '」，真的超出预期！');
@@ -149,12 +149,11 @@ function genMomentsXHS(data) {
   return lines.join('\n');
 }
 
-/* ---------- 小红书标题 ---------- */
 function genXHSTitlesGentle(data) {
-  const name = pick(data, 'studioName', '画室');
-  const course = pick(data, 'courseName', '美术课');
-  const age = pick(data, 'ageRange', '小朋友');
-  const s = scenarioCtx(data);
+  var name = pick(data, 'studioName', '画室');
+  var course = pick(data, 'courseName', '美术课');
+  var age = pick(data, 'ageRange', '小朋友');
+  var s = scenarioCtx(data);
 
   return [
     '孩子学画画一年了，想说几句心里话',
@@ -168,10 +167,10 @@ function genXHSTitlesGentle(data) {
 }
 
 function genXHSTitlesProfessional(data) {
-  const name = pick(data, 'studioName', '画室');
-  const course = pick(data, 'courseName', '美术课程');
-  const age = pick(data, 'ageRange', '适龄');
-  const s = scenarioCtx(data);
+  var name = pick(data, 'studioName', '画室');
+  var course = pick(data, 'courseName', '美术课程');
+  var age = pick(data, 'ageRange', '适龄');
+  var s = scenarioCtx(data);
 
   return [
     name + '｜' + course + '｜' + age + '｜' + s.season + '招新',
@@ -185,13 +184,13 @@ function genXHSTitlesProfessional(data) {
 }
 
 function genXHSTitlesXHS(data) {
-  const name = pick(data, 'studioName', '这家画室');
-  const course = pick(data, 'courseName', '美术课');
-  const age = pick(data, 'ageRange', '娃');
-  const price = pick(data, 'price', '价格美丽');
-  const s = scenarioCtx(data);
+  var name = pick(data, 'studioName', '这家画室');
+  var course = pick(data, 'courseName', '美术课');
+  var age = pick(data, 'ageRange', '娃');
+  var price = pick(data, 'price', '价格美丽');
+  var s = scenarioCtx(data);
 
-  const titles = [
+  return [
     '绝了！' + name + '的' + course + '，' + age + '学完变化太大了',
     '挖到宝了 ' + name + '的' + course + '也太香了吧',
     '后悔没早点报！' + name + '的画画课真的可',
@@ -202,18 +201,16 @@ function genXHSTitlesXHS(data) {
     '一节课就爱上了 ' + name + '的' + course + '实录',
     '家有' + age + '的看过来，这个画室真的不一样',
   ];
-  return titles;
 }
 
-/* ---------- 小红书正文 ---------- */
 function genXHSBodyGentle(data) {
-  const s = scenarioCtx(data);
-  const name = pick(data, 'studioName', '我们画室');
-  const course = pick(data, 'courseName', '美术课');
-  const age = pick(data, 'ageRange', '小朋友');
-  const addr = pick(data, 'address', '');
+  var s = scenarioCtx(data);
+  var name = pick(data, 'studioName', '我们画室');
+  var course = pick(data, 'courseName', '美术课');
+  var age = pick(data, 'ageRange', '小朋友');
+  var addr = pick(data, 'address', '');
 
-  const lines = [];
+  var lines = [];
   lines.push('今天想跟大家聊聊孩子学画画这件事。');
   lines.push('');
   lines.push('其实一开始给孩子报' + course + '，没想太多，就是想让他有一个可以安静下来的地方。没想到一学就是大半年，变化真的很大。');
@@ -224,7 +221,6 @@ function genXHSBodyGentle(data) {
   if (has(data, 'schedule')) lines.push('上课时间：' + pick(data, 'schedule', ''));
   lines.push('');
   lines.push('最让我放心的是，这里的老师是真的爱孩子。他们不会要求孩子必须画成什么样，而是顺着孩子的兴趣去引导。每次下课，孩子都特别有成就感。');
-  if (has(data, 'freeTrial')) lines.push('');
   if (has(data, 'freeTrial')) lines.push('如果还在犹豫要不要让孩子学画画的家长，可以先去试听一节，看看孩子的反应再做决定。');
   if (addr) lines.push('');
   if (addr) lines.push('我们在 ' + addr + '，欢迎来玩。');
@@ -235,14 +231,14 @@ function genXHSBodyGentle(data) {
 }
 
 function genXHSBodyProfessional(data) {
-  const s = scenarioCtx(data);
-  const name = pick(data, 'studioName', '本画室');
-  const course = pick(data, 'courseName', '美术课程');
-  const age = pick(data, 'ageRange', '适龄儿童');
-  const price = pick(data, 'price', '');
-  const addr = pick(data, 'address', '');
+  var s = scenarioCtx(data);
+  var name = pick(data, 'studioName', '本画室');
+  var course = pick(data, 'courseName', '美术课程');
+  var age = pick(data, 'ageRange', '适龄儿童');
+  var price = pick(data, 'price', '');
+  var addr = pick(data, 'address', '');
 
-  const lines = [];
+  var lines = [];
   lines.push('【' + name + '】' + s.season + '招生正式启动');
   lines.push('');
   lines.push('课程名称：' + course);
@@ -267,15 +263,15 @@ function genXHSBodyProfessional(data) {
 }
 
 function genXHSBodyXHS(data) {
-  const s = scenarioCtx(data);
-  const name = pick(data, 'studioName', '这家画室');
-  const course = pick(data, 'courseName', '美术课');
-  const age = pick(data, 'ageRange', '娃');
-  const price = pick(data, 'price', '');
-  const addr = pick(data, 'address', '');
-  const trial = has(data, 'freeTrial');
+  var s = scenarioCtx(data);
+  var name = pick(data, 'studioName', '这家画室');
+  var course = pick(data, 'courseName', '美术课');
+  var age = pick(data, 'ageRange', '娃');
+  var price = pick(data, 'price', '');
+  var addr = pick(data, 'address', '');
+  var trial = has(data, 'freeTrial');
 
-  const emojis = ['✨', '🎨', '🖌️', '💫', '🌟', '🧒', '🖼️'];
+  var emojis = ['✨', '🎨', '🖌️', '💫', '🌟', '🧒', '🖼️'];
   var e = function() { return emojis[Math.floor(Math.random() * emojis.length)]; };
 
   var lines = [];
@@ -301,17 +297,15 @@ function genXHSBodyXHS(data) {
   return lines.join('\n');
 }
 
-/* ---------- 家长群通知 ---------- */
 function genParentNoticeGentle(data) {
-  const name = pick(data, 'studioName', '画室');
-  const course = pick(data, 'courseName', '美术课');
-  const age = pick(data, 'ageRange', '小朋友');
-  const s = scenarioCtx(data);
-  const price = pick(data, 'price', '');
-  const addr = pick(data, 'address', '');
-  const trial = has(data, 'freeTrial');
+  var name = pick(data, 'studioName', '画室');
+  var course = pick(data, 'courseName', '美术课');
+  var age = pick(data, 'ageRange', '小朋友');
+  var price = pick(data, 'price', '');
+  var addr = pick(data, 'address', '');
+  var trial = has(data, 'freeTrial');
 
-  const lines = [];
+  var lines = [];
   lines.push('各位家长好呀～');
   lines.push('');
   lines.push('跟大家分享一个消息：' + name + '的' + course + '开始招生啦！');
@@ -331,14 +325,14 @@ function genParentNoticeGentle(data) {
 }
 
 function genParentNoticeProfessional(data) {
-  const name = pick(data, 'studioName', '画室');
-  const course = pick(data, 'courseName', '美术课程');
-  const age = pick(data, 'ageRange', '适龄学员');
-  const s = scenarioCtx(data);
-  const price = pick(data, 'price', '');
-  const addr = pick(data, 'address', '');
+  var name = pick(data, 'studioName', '画室');
+  var course = pick(data, 'courseName', '美术课程');
+  var age = pick(data, 'ageRange', '适龄学员');
+  var s = scenarioCtx(data);
+  var price = pick(data, 'price', '');
+  var addr = pick(data, 'address', '');
 
-  const lines = [];
+  var lines = [];
   lines.push('【' + name + '招生通知】');
   lines.push('');
   if (s.season) lines.push('各位家长，' + s.season + '即将到来，' + name + '现面向 ' + age + ' 学员开设「' + course + '」。');
@@ -362,15 +356,15 @@ function genParentNoticeProfessional(data) {
 }
 
 function genParentNoticeXHS(data) {
-  const name = pick(data, 'studioName', '画室');
-  const course = pick(data, 'courseName', '美术课');
-  const age = pick(data, 'ageRange', '小可爱们');
-  const s = scenarioCtx(data);
-  const price = pick(data, 'price', '');
-  const addr = pick(data, 'address', '');
-  const trial = has(data, 'freeTrial');
+  var name = pick(data, 'studioName', '画室');
+  var course = pick(data, 'courseName', '美术课');
+  var age = pick(data, 'ageRange', '小可爱们');
+  var s = scenarioCtx(data);
+  var price = pick(data, 'price', '');
+  var addr = pick(data, 'address', '');
+  var trial = has(data, 'freeTrial');
 
-  const lines = [];
+  var lines = [];
   lines.push('亲爱的爸爸妈妈们～');
   lines.push('');
   lines.push(name + '的' + course + '开放报名啦！适合 ' + age + ' 哦～');
@@ -389,11 +383,9 @@ function genParentNoticeXHS(data) {
   return lines.join('\n');
 }
 
-/* ---------- 海报短句 ---------- */
 function genPosterSlogansGentle(data) {
-  const name = pick(data, 'studioName', '画室');
-  const course = pick(data, 'courseName', '美术课');
-  const s = scenarioCtx(data);
+  var name = pick(data, 'studioName', '画室');
+  var s = scenarioCtx(data);
 
   return [
     '在' + name + '，每一笔都是成长的印记',
@@ -405,9 +397,9 @@ function genPosterSlogansGentle(data) {
 }
 
 function genPosterSlogansProfessional(data) {
-  const name = pick(data, 'studioName', '画室');
-  const course = pick(data, 'courseName', '美术课程');
-  const s = scenarioCtx(data);
+  var name = pick(data, 'studioName', '画室');
+  var course = pick(data, 'courseName', '美术课程');
+  var s = scenarioCtx(data);
 
   return [
     name + ' · 专注少儿美术教育',
@@ -419,9 +411,9 @@ function genPosterSlogansProfessional(data) {
 }
 
 function genPosterSlogansXHS(data) {
-  const name = pick(data, 'studioName', '画室');
-  const course = pick(data, 'courseName', '美术课');
-  const s = scenarioCtx(data);
+  var name = pick(data, 'studioName', '画室');
+  var course = pick(data, 'courseName', '美术课');
+  var s = scenarioCtx(data);
 
   return [
     '这个' + s.season + '，一起画画吧！',
@@ -432,13 +424,12 @@ function genPosterSlogansXHS(data) {
   ];
 }
 
-/* ---------- 作品展示文案 ---------- */
 function genWorkShowGentle(data) {
-  const name = pick(data, 'studioName', '我们画室');
-  const course = pick(data, 'courseName', '美术课');
-  const age = pick(data, 'ageRange', '小朋友');
+  var name = pick(data, 'studioName', '我们画室');
+  var course = pick(data, 'courseName', '美术课');
+  var age = pick(data, 'ageRange', '小朋友');
 
-  const lines = [];
+  var lines = [];
   lines.push('这是' + name + '的孩子们最近的作品。');
   lines.push('');
   lines.push('年龄：' + age);
@@ -454,11 +445,11 @@ function genWorkShowGentle(data) {
 }
 
 function genWorkShowProfessional(data) {
-  const name = pick(data, 'studioName', '本画室');
-  const course = pick(data, 'courseName', '美术课程');
-  const age = pick(data, 'ageRange', '学员');
+  var name = pick(data, 'studioName', '本画室');
+  var course = pick(data, 'courseName', '美术课程');
+  var age = pick(data, 'ageRange', '学员');
 
-  const lines = [];
+  var lines = [];
   lines.push('【学员作品展示】' + name + ' · ' + course);
   lines.push('');
   lines.push('作者年龄：' + age);
@@ -477,10 +468,10 @@ function genWorkShowProfessional(data) {
 }
 
 function genWorkShowXHS(data) {
-  const name = pick(data, 'studioName', '画室');
-  const course = pick(data, 'courseName', '美术课');
-  const age = pick(data, 'ageRange', '小朋友');
-  const emojis = ['🎨', '🖼️', '✨', '👏', '💫', '🌟'];
+  var name = pick(data, 'studioName', '画室');
+  var course = pick(data, 'courseName', '美术课');
+  var age = pick(data, 'ageRange', '小朋友');
+  var emojis = ['🎨', '🖼️', '✨', '👏', '💫', '🌟'];
   var e = function() { return emojis[Math.floor(Math.random() * emojis.length)]; };
 
   var lines = [];
@@ -500,41 +491,246 @@ function genWorkShowXHS(data) {
   return lines.join('\n');
 }
 
-/* ---------- 模板调度 ---------- */
-const TEMPLATES = {
-  moments: {
-    gentle: genMomentsGentle,
-    professional: genMomentsProfessional,
-    xhs: genMomentsXHS,
-  },
-  xhsTitles: {
-    gentle: genXHSTitlesGentle,
-    professional: genXHSTitlesProfessional,
-    xhs: genXHSTitlesXHS,
-  },
-  xhsBody: {
-    gentle: genXHSBodyGentle,
-    professional: genXHSBodyProfessional,
-    xhs: genXHSBodyXHS,
-  },
-  parentNotice: {
-    gentle: genParentNoticeGentle,
-    professional: genParentNoticeProfessional,
-    xhs: genParentNoticeXHS,
-  },
-  posterSlogans: {
-    gentle: genPosterSlogansGentle,
-    professional: genPosterSlogansProfessional,
-    xhs: genPosterSlogansXHS,
-  },
-  workShow: {
-    gentle: genWorkShowGentle,
-    professional: genWorkShowProfessional,
-    xhs: genWorkShowXHS,
-  },
+
+// ==============================
+// 三、模板引擎 — 作品转文案（V2 新增：4 种输出 × 3 种风格）
+// ==============================
+
+/* -------- 1. 家长私聊反馈 -------- */
+function genParentFeedbackGentle(data) {
+  var age = pick(data, 'childAge', '小朋友');
+  var theme = pick(data, 'artworkTheme', '这幅作品');
+  var highlights = pick(data, 'artworkHighlights', '');
+  var comments = pick(data, 'teacherComments', '');
+
+  var lines = [];
+  lines.push('家长您好～今天' + age + '的' + theme + '完成得特别好！');
+  lines.push('');
+  if (highlights) lines.push('亮点：' + highlights);
+  if (comments) lines.push('老师点评：' + comments);
+  lines.push('');
+  lines.push('能看得出来' + age + '今天特别投入，画面里有自己的想法。继续保持这样的状态，进步会越来越大～');
+
+  return lines.join('\n');
+}
+
+function genParentFeedbackProfessional(data) {
+  var age = pick(data, 'childAge', '学员');
+  var theme = pick(data, 'artworkTheme', '本次作品');
+  var highlights = pick(data, 'artworkHighlights', '');
+  var comments = pick(data, 'teacherComments', '');
+
+  var lines = [];
+  lines.push('【课堂反馈】' + age + ' · ' + theme);
+  lines.push('');
+  if (highlights) lines.push('作品亮点：' + highlights);
+  if (comments) lines.push('教师点评：' + comments);
+  lines.push('');
+  lines.push('本节课教学目标已达成，孩子在以下方面表现突出，建议家长多给予鼓励。');
+
+  return lines.join('\n');
+}
+
+function genParentFeedbackXHS(data) {
+  var age = pick(data, 'childAge', '宝贝');
+  var theme = pick(data, 'artworkTheme', '作品');
+  var highlights = pick(data, 'artworkHighlights', '');
+  var comments = pick(data, 'teacherComments', '');
+
+  var lines = [];
+  lines.push(age + '今天的' + theme + '太让我惊喜了！');
+  lines.push('');
+  if (highlights) lines.push('' + highlights);
+  if (comments) lines.push('' + comments);
+  lines.push('');
+  lines.push('进步不是一点点，坚持下去未来可期 ' + (Math.random() > 0.5 ? '✨' : '💪'));
+
+  return lines.join('\n');
+}
+
+/* -------- 2. 朋友圈作品展示 -------- */
+function genArtworkMomentsGentle(data) {
+  var age = pick(data, 'childAge', '小朋友');
+  var courseType = pick(data, 'artworkCourseType', '美术课');
+  var theme = pick(data, 'artworkTheme', '作品');
+  var highlights = pick(data, 'artworkHighlights', '');
+  var hasCTA = has(data, 'artworkHasCTA');
+  var name = pick(data, 'studioName', '画室');
+
+  var lines = [];
+  lines.push('今天' + age + '的作品「' + theme + '」');
+  lines.push('');
+  if (highlights) lines.push(highlights + '。');
+  lines.push('每次看到孩子们专注画画的样子，就觉得这份工作特别有意义。');
+  if (hasCTA && name) lines.push('');
+  if (hasCTA && name) lines.push('—— ' + name);
+
+  return lines.join('\n');
+}
+
+function genArtworkMomentsProfessional(data) {
+  var age = pick(data, 'childAge', '学员');
+  var courseType = pick(data, 'artworkCourseType', '美术');
+  var theme = pick(data, 'artworkTheme', '作品');
+  var highlights = pick(data, 'artworkHighlights', '');
+  var hasCTA = has(data, 'artworkHasCTA');
+  var name = pick(data, 'studioName', '本画室');
+
+  var lines = [];
+  lines.push('【学员作品】' + age + ' | ' + courseType + ' | ' + theme);
+  lines.push('');
+  if (highlights) lines.push(highlights);
+  lines.push('');
+  lines.push('每节课我们都会记录孩子的创作过程，定期向家长反馈学习进度。');
+  if (hasCTA) lines.push('欢迎预约试听课，让孩子也来体验专业的美术教育。');
+
+  return lines.join('\n');
+}
+
+function genArtworkMomentsXHS(data) {
+  var age = pick(data, 'childAge', '宝贝');
+  var courseType = pick(data, 'artworkCourseType', '画画');
+  var theme = pick(data, 'artworkTheme', '作品');
+  var highlights = pick(data, 'artworkHighlights', '');
+  var hasCTA = has(data, 'artworkHasCTA');
+
+  var lines = [];
+  lines.push(age + '的' + courseType + '作品「' + theme + '」来啦～');
+  lines.push('');
+  if (highlights) lines.push('' + highlights);
+  lines.push('这色彩感也太好了吧！');
+  if (hasCTA) lines.push('想让孩子也来体验的可私信我约试听～');
+
+  return lines.join('\n');
+}
+
+/* -------- 3. 小红书案例文案 -------- */
+function genArtworkXHSGentle(data) {
+  var age = pick(data, 'childAge', '小朋友');
+  var courseType = pick(data, 'artworkCourseType', '美术课');
+  var theme = pick(data, 'artworkTheme', '作品');
+  var highlights = pick(data, 'artworkHighlights', '');
+  var comments = pick(data, 'teacherComments', '');
+  var hasCTA = has(data, 'artworkHasCTA');
+
+  var lines = [];
+  lines.push('分享' + age + '的' + courseType + '作品「' + theme + '」');
+  lines.push('');
+  lines.push('这幅作品是孩子独立完成的。' + (highlights || ''));
+  if (comments) lines.push('');
+  if (comments) lines.push('老师说：' + comments);
+  lines.push('');
+  lines.push('学画画的意义不在于画得"像"，而在于孩子学会用自己的方式表达世界。');
+  if (hasCTA) lines.push('');
+  if (hasCTA) lines.push('如果你的孩子也喜欢画画，欢迎来免费试听一节～');
+  lines.push('');
+  lines.push('#少儿美术 #' + courseType + ' #学员作品 #画画');
+
+  return lines.join('\n');
+}
+
+function genArtworkXHSProfessional(data) {
+  var age = pick(data, 'childAge', '学员');
+  var courseType = pick(data, 'artworkCourseType', '美术课程');
+  var theme = pick(data, 'artworkTheme', '作品');
+  var highlights = pick(data, 'artworkHighlights', '');
+  var comments = pick(data, 'teacherComments', '');
+  var hasCTA = has(data, 'artworkHasCTA');
+  var name = pick(data, 'studioName', '本画室');
+
+  var lines = [];
+  lines.push(name + '｜学员作品案例分析');
+  lines.push('');
+  lines.push('作者年龄：' + age);
+  lines.push('课程类型：' + courseType);
+  lines.push('作品主题：' + theme);
+  lines.push('');
+  if (highlights) lines.push('作品亮点：' + highlights);
+  if (comments) lines.push('教师评价：' + comments);
+  lines.push('');
+  lines.push('从这幅作品中可以看到，经过系统学习后，孩子在构图意识和色彩控制上有了明显进步。');
+  if (hasCTA) lines.push('');
+  if (hasCTA) lines.push('想了解课程体系的家长，欢迎预约线下面谈。');
+  lines.push('');
+  lines.push('#少儿美术教育 #' + courseType + ' #学员成长 #' + name);
+
+  return lines.join('\n');
+}
+
+function genArtworkXHSXHS(data) {
+  var age = pick(data, 'childAge', '小画家');
+  var courseType = pick(data, 'artworkCourseType', '画画');
+  var theme = pick(data, 'artworkTheme', '作品');
+  var highlights = pick(data, 'artworkHighlights', '');
+  var hasCTA = has(data, 'artworkHasCTA');
+  var name = pick(data, 'studioName', '宝藏画室');
+
+  var lines = [];
+  lines.push('被' + age + '的作品惊艳到了！');
+  lines.push('');
+  lines.push('作品：「' + theme + '」');
+  lines.push('课程：' + courseType + ' @ ' + name);
+  if (highlights) lines.push('亮点：' + highlights);
+  lines.push('');
+  lines.push('这构图和配色真的绝，完全不像这个年龄能画出来的！');
+  lines.push('');
+  lines.push('果然好老师 + 孩子的天赋 = 无限可能 ' + (Math.random() > 0.5 ? '✨' : '🎨'));
+  if (hasCTA) lines.push('');
+  if (hasCTA) lines.push('想知道孩子适不适合学画画？来试一节就知道了～私信我约课！');
+  lines.push('');
+  lines.push('#少儿美术 #' + courseType + ' #儿童画 #画室推荐');
+
+  return lines.join('\n');
+}
+
+/* -------- 4. 招生引导短句 -------- */
+function genArtworkCTAGentle(data) {
+  var name = pick(data, 'studioName', '我们画室');
+  return [
+    '想让孩子也画出这样的作品？来' + name + '试一节吧～',
+    '每个孩子都是天生的艺术家，我们只是帮他们打开那扇门。',
+    '好的美育，不急不躁，慢慢来。欢迎来' + name + '看看。',
+  ];
+}
+
+function genArtworkCTAProfessional(data) {
+  var name = pick(data, 'studioName', '本画室');
+  return [
+    '想了解系统化的美术课程？欢迎预约' + name + '试听课。',
+    '专业美术教育，从启蒙到进阶。' + name + '招生进行中。',
+    '好的课程自己会说话。预约试听，感受专业教学。',
+  ];
+}
+
+function genArtworkCTAXHS(data) {
+  var name = pick(data, 'studioName', '画室');
+  return [
+    '试听课约起来！私信我帮你安排～',
+    '好画室不等人，名额有限快来！',
+    '想让孩子也这么厉害？第一步：私信我！',
+  ];
+}
+
+
+// ==============================
+// 四、模板调度
+// ==============================
+
+var TEMPLATES = {
+  moments:       { gentle: genMomentsGentle,       professional: genMomentsProfessional,       xhs: genMomentsXHS },
+  xhsTitles:     { gentle: genXHSTitlesGentle,     professional: genXHSTitlesProfessional,     xhs: genXHSTitlesXHS },
+  xhsBody:       { gentle: genXHSBodyGentle,       professional: genXHSBodyProfessional,       xhs: genXHSBodyXHS },
+  parentNotice:  { gentle: genParentNoticeGentle,  professional: genParentNoticeProfessional,  xhs: genParentNoticeXHS },
+  posterSlogans: { gentle: genPosterSlogansGentle, professional: genPosterSlogansProfessional, xhs: genPosterSlogansXHS },
+  workShow:      { gentle: genWorkShowGentle,      professional: genWorkShowProfessional,      xhs: genWorkShowXHS },
+  // V2 新增
+  parentFeedback:   { gentle: genParentFeedbackGentle,   professional: genParentFeedbackProfessional,   xhs: genParentFeedbackXHS },
+  artworkMoments:   { gentle: genArtworkMomentsGentle,   professional: genArtworkMomentsProfessional,   xhs: genArtworkMomentsXHS },
+  artworkXHS:       { gentle: genArtworkXHSGentle,       professional: genArtworkXHSProfessional,       xhs: genArtworkXHSXHS },
+  artworkCTA:       { gentle: genArtworkCTAGentle,       professional: genArtworkCTAProfessional,       xhs: genArtworkCTAXHS },
 };
 
-const STYLE_LABELS = {
+var STYLE_LABELS = {
   gentle: '温柔家长风',
   professional: '专业机构风',
   xhs: '小红书种草风',
@@ -548,11 +744,12 @@ function styleKey(tone) {
 }
 
 function mapToneToStyles(tone) {
-  const sk = styleKey(tone);
-  const allStyles = ['gentle', 'professional', 'xhs'];
+  var sk = styleKey(tone);
+  var allStyles = ['gentle', 'professional', 'xhs'];
   return [sk].concat(allStyles.filter(function(s) { return s !== sk; }));
 }
 
+/* ---- 场景生成调度 ---- */
 function generateAll(data) {
   var tone = data.tone || '亲切';
   var styles = mapToneToStyles(tone);
@@ -593,45 +790,76 @@ function generateAll(data) {
   return results;
 }
 
+/* ---- 作品转文案调度 ---- */
+function generateArtworkAll(data) {
+  var tone = data.tone || '亲切';
+  var styles = mapToneToStyles(tone);
+  var results = {};
+
+  results.parentFeedback = styles.map(function(s) {
+    return { style: s, label: STYLE_LABELS[s], text: TEMPLATES.parentFeedback[s](data) };
+  });
+
+  results.artworkMoments = styles.map(function(s) {
+    return { style: s, label: STYLE_LABELS[s], text: TEMPLATES.artworkMoments[s](data) };
+  });
+
+  results.artworkXHS = styles.map(function(s) {
+    return { style: s, label: STYLE_LABELS[s], text: TEMPLATES.artworkXHS[s](data) };
+  });
+
+  results.artworkCTA = [];
+  styles.forEach(function(s) {
+    var ctas = TEMPLATES.artworkCTA[s](data);
+    ctas.forEach(function(c) {
+      results.artworkCTA.push({ style: s, label: STYLE_LABELS[s], text: c });
+    });
+  });
+
+  return results;
+}
+
 
 // ==============================
-// 三、存储管理
+// 五、存储管理（V1 保留 + V2 品牌档案）
 // ==============================
 
 var Storage = {
+  /* -- 品牌档案 -- */
+  getProfile: function() {
+    try {
+      var raw = localStorage.getItem('brand_profile');
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  },
+
+  saveProfile: function(data) {
+    try {
+      localStorage.setItem('brand_profile', JSON.stringify(data));
+      return true;
+    } catch (e) { return false; }
+  },
+
+  /* -- 旧设置兼容 -- */
   getSettings: function() {
     try {
       var raw = localStorage.getItem('studio_settings');
       return raw ? JSON.parse(raw) : {};
-    } catch (e) {
-      return {};
-    }
+    } catch (e) { return {}; }
   },
 
-  saveSettings: function(data) {
-    try {
-      localStorage.setItem('studio_settings', JSON.stringify(data));
-      return true;
-    } catch (e) {
-      return false;
-    }
-  },
-
+  /* -- 历史记录 -- */
   getHistory: function() {
     try {
       var raw = localStorage.getItem('generation_history');
       return raw ? JSON.parse(raw) : [];
-    } catch (e) {
-      return [];
-    }
+    } catch (e) { return []; }
   },
 
   saveHistory: function(items) {
     try {
       localStorage.setItem('generation_history', JSON.stringify(items));
-    } catch (e) {
-      // silently fail if localStorage is full
-    }
+    } catch (e) {}
   },
 
   addHistory: function(record) {
@@ -644,11 +872,16 @@ var Storage = {
   clearHistory: function() {
     localStorage.removeItem('generation_history');
   },
+
+  /* -- 线索占位计数 -- */
+  getLeadsCount: function() {
+    return 0; // 第二批实现
+  },
 };
 
 
 // ==============================
-// 四、文案优化引擎
+// 六、文案优化引擎（V1 保留）
 // ==============================
 
 var Optimizer = {
@@ -680,21 +913,6 @@ var Optimizer = {
     t = t.replace(/招生通知/g, '分享一个好消息');
     t = t.replace(/请尽快联系/g, '欢迎来找我');
     t = t.replace(/报名从速/g, '有兴趣的可以私我');
-    if (t.indexOf('\n') === -1 && t.length > 40) {
-      var sentences = t.split(/[。！？]/);
-      var newLines = [];
-      var chunk = '';
-      sentences.forEach(function(s) {
-        if (s.trim().length === 0) return;
-        chunk += s.trim() + '。';
-        if (chunk.length > 30) {
-          newLines.push(chunk);
-          chunk = '';
-        }
-      });
-      if (chunk.trim()) newLines.push(chunk);
-      if (newLines.length > 1) t = newLines.join('\n');
-    }
     return t;
   },
 
@@ -706,26 +924,16 @@ var Optimizer = {
       if (i === 0) return emojis[i % emojis.length] + ' ' + l;
       return emojis[(i + 1) % emojis.length] + ' ' + l;
     }).join('\n\n');
-    if (!t.match(/#\S+/)) {
-      t += '\n\n#少儿美术 #画画 #招生';
-    }
+    if (!t.match(/#\S+/)) t += '\n\n#少儿美术 #画画 #招生';
     return t;
   },
 
   _toWarm: function(text) {
     var t = text.trim();
     t = t.replace(/尊敬的各位家长[：:]?/g, '亲爱的家长朋友们～');
-    t = t.replace(/(\d{11})/g, '可以联系我哦');
     t = t.replace(/报名/g, '加入我们');
     t = t.replace(/招生/g, '欢迎新朋友');
     t = t.replace(/通知/g, '分享');
-    if (t.indexOf('～') === -1 && t.indexOf('~') === -1 && t.indexOf('！') === -1) {
-      // 最后一句加个波浪线
-      var lastPeriod = t.lastIndexOf('。');
-      if (lastPeriod > 0) {
-        t = t.substring(0, lastPeriod) + '～' + t.substring(lastPeriod + 1);
-      }
-    }
     return t;
   },
 
@@ -734,103 +942,91 @@ var Optimizer = {
     t = t.replace(/～/g, '');
     t = t.replace(/~/g, '');
     t = t.replace(/呀|啦|哦|嘛/g, '');
-    t = t.replace(/！{2,}/g, '！');
-    t = t.replace(/亲/g, '家');
-    // 如果没有标题加一个
-    if (!t.match(/^【/)) {
-      t = '【招生通知】\n' + t;
-    }
+    if (!t.match(/^【/)) t = '【招生通知】\n' + t;
     return t;
   },
 
   _toShort: function(text) {
     var sentences = text.split(/[。！？\n]/).filter(function(s) { return s.trim().length > 0; });
     if (sentences.length <= 3) return text;
-    // Keep first, last, and most substantive sentences
     var important = [];
     var keywords = ['招生', '课程', '优惠', '价格', '地址', '联系', '时间', '年龄', '试听', '报名'];
     sentences.forEach(function(s, i) {
       var score = 0;
       if (i === 0 || i === sentences.length - 1) score += 2;
-      keywords.forEach(function(kw) {
-        if (s.indexOf(kw) !== -1) score += 1;
-      });
-      if (score >= 1) important.push({ s: s, score: score });
+      keywords.forEach(function(kw) { if (s.indexOf(kw) !== -1) score += 1; });
+      if (score >= 1) important.push({ s: s, score: score, idx: i });
     });
     important.sort(function(a, b) { return b.score - a.score; });
     var kept = important.slice(0, Math.max(3, Math.ceil(sentences.length * 0.4)));
-    kept.sort(function(a, b) {
-      return sentences.indexOf(a.s) - sentences.indexOf(b.s);
-    });
+    kept.sort(function(a, b) { return a.idx - b.idx; });
     return kept.map(function(x) { return x.s.trim() + '。'; }).join('\n');
   },
 
   _toConversion: function(text) {
     var t = text.trim();
-    var urgencyPhrases = [
-      '名额有限，先到先得',
-      '限时优惠，错过就没有了',
-      '仅剩少量名额',
-      '本周报名可享额外优惠',
-      '前 10 名报名送画材礼包',
-    ];
-    var ctaPhrases = [
-      '现在就联系老师预约吧！',
-      '扫码立即报名',
-      '私信我，帮你锁定名额',
-      '别犹豫了，孩子的成长不等人',
-    ];
-    var urgency = urgencyPhrases[Math.floor(Math.random() * urgencyPhrases.length)];
-    var cta = ctaPhrases[Math.floor(Math.random() * ctaPhrases.length)];
-    t += '\n\n' + urgency + '！\n' + cta;
-    // Remove soft endings
-    t = t.replace(/～$/, '！');
+    var urgencyPhrases = ['名额有限，先到先得', '限时优惠，错过就没有了', '仅剩少量名额', '本周报名可享额外优惠'];
+    var ctaPhrases = ['现在就联系老师预约吧！', '扫码立即报名', '私信我，帮你锁定名额', '别犹豫了，孩子的成长不等人'];
+    t += '\n\n' + urgencyPhrases[Math.floor(Math.random() * urgencyPhrases.length)] + '！\n' + ctaPhrases[Math.floor(Math.random() * ctaPhrases.length)];
     return t;
+  },
+
+  /* V2 新增：去硬广感 */
+  removeHardSell: function(text) {
+    var t = text;
+    t = t.replace(/限时优惠|名额有限|赶紧报名|马上行动|错过就没有了|最后\d+天|仅剩|手慢无/gi, '');
+    t = t.replace(/！{2,}/g, '！');
+    t = t.replace(/\n{3,}/g, '\n\n');
+    t = t.replace(/扫码立即报名|立即扫码|马上扫码/gi, '想了解的话可以私信我');
+    return t.trim();
+  },
+
+  /* 短版提取 */
+  makeShortVersion: function(text) {
+    var sentences = text.split(/[。！？\n]/).filter(function(s) { return s.trim().length > 0; });
+    if (sentences.length <= 2) return text;
+    var take = sentences[0].trim();
+    var coreIdx = -1;
+    var kw = ['课程', '亮点', '特色', '招生', '适合', '优惠', '试听', '年龄'];
+    for (var i = 1; i < sentences.length; i++) {
+      for (var j = 0; j < kw.length; j++) {
+        if (sentences[i].indexOf(kw[j]) !== -1) { coreIdx = i; break; }
+      }
+      if (coreIdx > 0) break;
+    }
+    if (coreIdx > 0) take += '。' + sentences[coreIdx].trim();
+    var last = sentences[sentences.length - 1].trim();
+    if (last && last.length < 30 && coreIdx !== sentences.length - 1) take += '。' + last;
+    return take + '。';
   },
 };
 
 
 // ==============================
-// 五、UI 控制器
+// 七、UI 控制器（V2 重写）
 // ==============================
 
 var UI = {
-  currentTab: 'generate',
+  currentTab: 'dashboard',
+  currentSubTab: 'gen-scene',
+  currentHistoryFilter: 'all',
 
   init: function() {
-    this.bindTabs();
+    this.bindBottomTabs();
+    this.bindSubTabs();
     this.bindGenerate();
     this.bindOptimize();
+    this.bindArtworkGenerate();
+    this.bindProfile();
     this.bindHistory();
-    this.bindSettings();
-    this.loadSettingsIntoForm();
+    this.bindQuickActions();
+    this.loadProfileIntoForms();
+    this.renderDashboard();
     this.renderHistory();
   },
 
-  /* ---- Tab Switch ---- */
-  bindTabs: function() {
-    var self = this;
-    var tabs = document.querySelectorAll('.nav-tab');
-    tabs.forEach(function(tab) {
-      tab.addEventListener('click', function() {
-        var name = this.dataset.tab;
-        self.switchTab(name);
-      });
-    });
-  },
-
-  switchTab: function(name) {
-    this.currentTab = name;
-    document.querySelectorAll('.nav-tab').forEach(function(t) {
-      t.classList.toggle('active', t.dataset.tab === name);
-    });
-    document.querySelectorAll('.page').forEach(function(p) {
-      p.classList.toggle('active', p.id === 'page-' + name);
-    });
-    if (name === 'history') this.renderHistory();
-  },
-
   /* ---- Toast ---- */
+  _toastTimer: null,
   showToast: function(msg) {
     var toast = document.getElementById('toast');
     var text = document.getElementById('toastText');
@@ -848,13 +1044,8 @@ var UI = {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function() {
         self.showToast('已复制到剪贴板');
-        if (btn) {
-          btn.textContent = '已复制';
-          setTimeout(function() { btn.textContent = '复制'; }, 1500);
-        }
-      }).catch(function() {
-        self._fallbackCopy(text, btn);
-      });
+        if (btn) { btn.textContent = '已复制'; setTimeout(function() { btn.textContent = btn._origText || '复制'; }, 1500); }
+      }).catch(function() { self._fallbackCopy(text, btn); });
     } else {
       this._fallbackCopy(text, btn);
     }
@@ -864,26 +1055,136 @@ var UI = {
     var self = this;
     var ta = document.createElement('textarea');
     ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.left = '-9999px';
-    ta.style.top = '-9999px';
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '-9999px';
     document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
+    ta.focus(); ta.select();
     try {
       document.execCommand('copy');
       self.showToast('已复制到剪贴板');
-      if (btn) {
-        btn.textContent = '已复制';
-        setTimeout(function() { btn.textContent = '复制'; }, 1500);
-      }
-    } catch (e) {
-      self.showToast('复制失败，请手动复制');
-    }
+      if (btn) { btn.textContent = '已复制'; setTimeout(function() { btn.textContent = btn._origText || '复制'; }, 1500); }
+    } catch (e) { self.showToast('复制失败，请手动复制'); }
     document.body.removeChild(ta);
   },
 
-  /* ---- Collect Form Data ---- */
+  _escapeHTML: function(str) {
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(str));
+    return div.innerHTML;
+  },
+
+  /* ---- Bottom Tab Switching ---- */
+  bindBottomTabs: function() {
+    var self = this;
+    document.querySelectorAll('.tab-item').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        var name = this.dataset.tab;
+        self.switchTab(name);
+      });
+    });
+  },
+
+  switchTab: function(name) {
+    this.currentTab = name;
+    document.querySelectorAll('.tab-item').forEach(function(t) {
+      t.classList.toggle('active', t.dataset.tab === name);
+    });
+    document.querySelectorAll('.page').forEach(function(p) {
+      p.classList.toggle('active', p.id === 'page-' + name);
+    });
+    if (name === 'dashboard') this.renderDashboard();
+    if (name === 'profile') { this.loadProfileIntoForm(); this.renderHistory(); }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  /* ---- Quick Actions ---- */
+  bindQuickActions: function() {
+    var self = this;
+    document.querySelectorAll('.quick-btn[data-nav]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        self.switchTab(this.dataset.nav);
+      });
+    });
+    document.querySelectorAll('[data-nav]').forEach(function(el) {
+      if (el.classList.contains('quick-btn')) return;
+      if (el.classList.contains('tab-item')) return;
+      el.addEventListener('click', function() {
+        self.switchTab(this.dataset.nav);
+      });
+    });
+  },
+
+  /* ---- Sub Tabs (inside 文案工具) ---- */
+  bindSubTabs: function() {
+    var self = this;
+    document.querySelectorAll('.sub-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        var name = this.dataset.subtab;
+        self.switchSubTab(name);
+      });
+    });
+  },
+
+  switchSubTab: function(name) {
+    this.currentSubTab = name;
+    document.querySelectorAll('.sub-tab').forEach(function(t) {
+      t.classList.toggle('active', t.dataset.subtab === name);
+    });
+    document.querySelectorAll('.sub-page').forEach(function(p) {
+      p.classList.toggle('active', p.id === 'sub-' + name);
+    });
+  },
+
+  /* ---- Dashboard ---- */
+  renderDashboard: function() {
+    var history = Storage.getHistory();
+    document.getElementById('statGenerated').textContent = history.length;
+    document.getElementById('statLeads').textContent = Storage.getLeadsCount();
+
+    // 今日推荐
+    var tips = [
+      { theme: '学员作品展示', platform: '朋友圈' },
+      { theme: '发一条试听课邀请', platform: '小红书' },
+      { theme: '分享一段教学日常', platform: '朋友圈' },
+      { theme: '发一条课程介绍', platform: '家长群' },
+      { theme: '分享学员进步故事', platform: '小红书' },
+      { theme: '周末班招生提醒', platform: '朋友圈' },
+      { theme: '老带新活动宣传', platform: '家长群' },
+    ];
+    var todayTip = tips[new Date().getDay() % tips.length];
+    document.getElementById('todayTheme').textContent = '主题：' + todayTip.theme;
+    document.getElementById('todayPlatform').textContent = '推荐平台：' + todayTip.platform;
+
+    var btn = document.getElementById('btnTodayGenerate');
+    var self = this;
+    btn.onclick = function() {
+      self.switchTab('generate');
+      self.switchSubTab('gen-scene');
+    };
+
+    // 最近生成
+    var recentList = document.getElementById('recentList');
+    if (history.length === 0) {
+      recentList.innerHTML = '<div class="recent-empty">还没有生成过文案，去试试吧</div>';
+    } else {
+      var html = '';
+      history.slice(0, 3).forEach(function(item) {
+        var typeLabel = item.type === 'artwork' ? '作品转文案' : '场景生成';
+        html += '<div class="recent-item">';
+        html += '<span class="recent-item-type">' + typeLabel + '</span>';
+        html += '<span class="recent-item-text">' + self._escapeHTML(item.summary) + '</span>';
+        html += '</div>';
+      });
+      recentList.innerHTML = html;
+    }
+  },
+
+  /* ---- 文案工具：场景生成 ---- */
+  bindGenerate: function() {
+    var self = this;
+    document.getElementById('btnGenerate').addEventListener('click', function() { self.doGenerate(); });
+    document.getElementById('btnRegenerate').addEventListener('click', function() { self.doGenerate(); });
+  },
+
   collectFormData: function() {
     var toneEls = document.getElementsByName('tone');
     var tone = '亲切';
@@ -906,188 +1207,225 @@ var UI = {
     };
   },
 
-  /* ---- Generate ---- */
-  bindGenerate: function() {
-    var self = this;
-    document.getElementById('btnGenerate').addEventListener('click', function() {
-      self.doGenerate();
-    });
-    document.getElementById('btnRegenerate').addEventListener('click', function() {
-      self.doGenerate();
-    });
-  },
-
   doGenerate: function() {
     var data = this.collectFormData();
-    if (!data.scenario) {
-      this.showToast('请先选择场景');
-      return;
-    }
-    if (!data.courseName.trim()) {
-      this.showToast('请填写课程名称');
-      return;
-    }
+    if (!data.scenario) { this.showToast('请先选择场景'); return; }
+    if (!data.courseName.trim()) { this.showToast('请填写课程名称'); return; }
 
     var results = generateAll(data);
-    this.renderResults(results, data);
+    this.renderContentCards('resultCards', results, 'scene');
 
-    // 保存到历史
     var summary = '';
-    var firstMoments = results.moments[0];
-    if (firstMoments) {
-      summary = firstMoments.text.replace(/\n/g, ' ').substring(0, 80);
-    }
-    Storage.addHistory({
-      time: Date.now(),
-      scenario: data.scenario,
-      courseName: data.courseName,
-      summary: summary,
-      results: results,
-    });
+    if (results.moments[0]) summary = results.moments[0].text.replace(/\n/g, ' ').substring(0, 80);
+    Storage.addHistory({ time: Date.now(), type: 'scene', scenario: data.scenario, courseName: data.courseName, summary: summary, results: results });
 
     document.getElementById('resultEmpty').style.display = 'none';
     document.getElementById('resultContent').style.display = 'block';
     document.getElementById('resultContent').scrollIntoView({ behavior: 'smooth', block: 'start' });
   },
 
-  renderResults: function(results, data) {
+  /* ---- Content Card Rendering ---- */
+  renderContentCards: function(containerId, results, sourceType) {
     var self = this;
-    var container = document.getElementById('resultCards');
+    var container = document.getElementById(containerId);
     var html = '';
+    var cardTypes = [
+      { key: 'moments', label: '朋友圈文案' },
+      { key: 'xhsTitles', label: '小红书标题', isList: true },
+      { key: 'xhsBody', label: '小红书正文' },
+      { key: 'parentNotice', label: '家长群通知' },
+      { key: 'posterSlogans', label: '招生海报短句', isList: true },
+      { key: 'workShow', label: '学员作品展示文案' },
+    ];
 
-    // 朋友圈文案
-    html += '<div class="result-card">';
-    html += '<div class="card-label">朋友圈文案</div>';
-    results.moments.forEach(function(item) {
-      html += '<div class="style-section">';
-      html += '<div class="style-label">' + item.label + '</div>';
-      html += '<div class="style-text">' + self._escapeHTML(item.text) + '</div>';
+    // 作品转文案使用不同的卡片类型
+    if (sourceType === 'artwork') {
+      cardTypes.length = 0;
+      cardTypes.push({ key: 'parentFeedback', label: '发给家长的私聊反馈' });
+      cardTypes.push({ key: 'artworkMoments', label: '朋友圈作品展示文案' });
+      cardTypes.push({ key: 'artworkXHS', label: '小红书作品案例文案' });
+      cardTypes.push({ key: 'artworkCTA', label: '招生引导短句', isList: true });
+    }
+
+    cardTypes.forEach(function(ct) {
+      var items = results[ct.key];
+      if (!items || items.length === 0) return;
+
+      html += '<div class="content-card" data-card-type="' + ct.key + '">';
+      html += '<div class="card-label">' + ct.label + '</div>';
+
+      if (ct.isList) {
+        html += '<div class="card-body">';
+        items.forEach(function(item, i) {
+          html += '<div class="style-section">';
+          html += '<span class="style-label">' + item.label + '</span> ';
+          html += '<span class="style-text" style="display:inline;">' + self._escapeHTML(item.text) + '</span>';
+          html += '</div>';
+        });
+        html += '</div>';
+      } else {
+        items.forEach(function(item) {
+          html += '<div class="style-section">';
+          html += '<div class="style-label">' + item.label + '</div>';
+          html += '<div class="style-text card-text" data-full-text="' + self._escapeHTML(item.text).replace(/"/g, '&quot;') + '">' + self._escapeHTML(item.text) + '</div>';
+          html += '</div>';
+        });
+      }
+
+      // 操作按钮
+      html += '<div class="card-actions">';
+      html += '<button class="btn btn-copy btn-xs card-btn-copy-full" data-card-key="' + ct.key + '">复制全文</button>';
+      if (!ct.isList) {
+        html += '<button class="btn btn-ghost btn-xs card-btn-copy-short" data-card-key="' + ct.key + '">复制短版</button>';
+        html += '<button class="btn btn-ghost btn-xs card-btn-tone" data-card-key="' + ct.key + '">换语气</button>';
+        html += '<button class="btn btn-ghost btn-xs card-btn-moments" data-card-key="' + ct.key + '">更像朋友圈</button>';
+        html += '<button class="btn btn-ghost btn-xs card-btn-xhs" data-card-key="' + ct.key + '">更像小红书</button>';
+        html += '<button class="btn btn-ghost btn-xs card-btn-cta" data-card-key="' + ct.key + '">加招生引导</button>';
+        html += '<button class="btn btn-ghost btn-xs card-btn-soft" data-card-key="' + ct.key + '">去硬广</button>';
+      }
+      html += '</div>';
       html += '</div>';
     });
-    html += '<div class="card-footer"><button class="btn btn-copy btn-sm" data-copy="moments-all">一键复制全部</button></div>';
-    html += '</div>';
-
-    // 小红书标题
-    html += '<div class="result-card">';
-    html += '<div class="card-label">小红书标题（' + results.xhsTitles.length + ' 个）</div>';
-    html += '<div class="card-body xhs-titles">';
-    results.xhsTitles.forEach(function(item, i) {
-      html += '<div class="xhs-title-item">';
-      html += '<span class="xhs-title-num">' + (i + 1) + '.</span>';
-      html += '<span>' + self._escapeHTML(item.text) + ' <small style="color:#999">[' + item.label + ']</small></span>';
-      html += '</div>';
-    });
-    html += '</div>';
-    html += '<div class="card-footer"><button class="btn btn-copy btn-sm" data-copy="xhs-titles-all">一键复制全部标题</button></div>';
-    html += '</div>';
-
-    // 小红书正文
-    html += '<div class="result-card">';
-    html += '<div class="card-label">小红书正文</div>';
-    results.xhsBody.forEach(function(item) {
-      html += '<div class="style-section">';
-      html += '<div class="style-label">' + item.label + '</div>';
-      html += '<div class="style-text">' + self._escapeHTML(item.text) + '</div>';
-      html += '</div>';
-    });
-    html += '<div class="card-footer"><button class="btn btn-copy btn-sm" data-copy="xhs-body-all">一键复制全部</button></div>';
-    html += '</div>';
-
-    // 家长群通知
-    html += '<div class="result-card">';
-    html += '<div class="card-label">家长群通知</div>';
-    results.parentNotice.forEach(function(item) {
-      html += '<div class="style-section">';
-      html += '<div class="style-label">' + item.label + '</div>';
-      html += '<div class="style-text">' + self._escapeHTML(item.text) + '</div>';
-      html += '</div>';
-    });
-    html += '<div class="card-footer"><button class="btn btn-copy btn-sm" data-copy="notice-all">一键复制全部</button></div>';
-    html += '</div>';
-
-    // 海报短句
-    html += '<div class="result-card">';
-    html += '<div class="card-label">招生海报短句</div>';
-    html += '<div class="card-body poster-slogans">';
-    results.posterSlogans.forEach(function(item, i) {
-      html += '<div class="slogan-item">' + self._escapeHTML(item.text) + ' <small style="color:#999">[' + item.label + ']</small></div>';
-    });
-    html += '</div>';
-    html += '<div class="card-footer"><button class="btn btn-copy btn-sm" data-copy="slogans-all">一键复制全部短句</button></div>';
-    html += '</div>';
-
-    // 作品展示文案
-    html += '<div class="result-card">';
-    html += '<div class="card-label">学员作品展示文案</div>';
-    results.workShow.forEach(function(item) {
-      html += '<div class="style-section">';
-      html += '<div class="style-label">' + item.label + '</div>';
-      html += '<div class="style-text">' + self._escapeHTML(item.text) + '</div>';
-      html += '</div>';
-    });
-    html += '<div class="card-footer"><button class="btn btn-copy btn-sm" data-copy="workshow-all">一键复制全部</button></div>';
-    html += '</div>';
 
     container.innerHTML = html;
-
-    // 存储到 data 属性以便 copy 使用
     container._results = results;
-
-    // 绑定复制按钮
-    this.bindCopyButtons(container, results);
+    container._sourceType = sourceType;
+    this.bindCardActions(container, results);
   },
 
-  _escapeHTML: function(str) {
-    var div = document.createElement('div');
-    div.appendChild(document.createTextNode(str));
-    return div.innerHTML;
-  },
-
-  bindCopyButtons: function(container, results) {
+  bindCardActions: function(container, results) {
     var self = this;
-    container.querySelectorAll('[data-copy]').forEach(function(btn) {
+
+    // 复制全文
+    container.querySelectorAll('.card-btn-copy-full').forEach(function(btn) {
+      var key = btn.dataset.cardKey;
+      btn._origText = '复制全文';
       btn.addEventListener('click', function() {
-        var target = this.dataset.copy;
-        var text = '';
-        switch (target) {
-          case 'moments-all':
-            text = results.moments.map(function(m) { return '【' + m.label + '】\n' + m.text; }).join('\n\n---\n\n');
-            break;
-          case 'xhs-titles-all':
-            text = results.xhsTitles.map(function(t, i) { return (i + 1) + '. ' + t.text; }).join('\n');
-            break;
-          case 'xhs-body-all':
-            text = results.xhsBody.map(function(m) { return '【' + m.label + '】\n' + m.text; }).join('\n\n---\n\n');
-            break;
-          case 'notice-all':
-            text = results.parentNotice.map(function(m) { return '【' + m.label + '】\n' + m.text; }).join('\n\n---\n\n');
-            break;
-          case 'slogans-all':
-            text = results.posterSlogans.map(function(s) { return s.text; }).join('\n');
-            break;
-          case 'workshow-all':
-            text = results.workShow.map(function(m) { return '【' + m.label + '】\n' + m.text; }).join('\n\n---\n\n');
-            break;
-        }
+        var items = results[key];
+        if (!items) return;
+        var text = items.map(function(m) { return '【' + m.label + '】\n' + m.text; }).join('\n\n---\n\n');
         self.copyText(text, this);
+      });
+    });
+
+    // 复制短版
+    container.querySelectorAll('.card-btn-copy-short').forEach(function(btn) {
+      var key = btn.dataset.cardKey;
+      btn._origText = '复制短版';
+      btn.addEventListener('click', function() {
+        var items = results[key];
+        if (!items || !items[0]) return;
+        var short = Optimizer.makeShortVersion(items[0].text);
+        self.copyText(short, this);
+      });
+    });
+
+    // 换语气
+    container.querySelectorAll('.card-btn-tone').forEach(function(btn) {
+      var key = btn.dataset.cardKey;
+      btn._origText = '换语气';
+      btn.addEventListener('click', function() {
+        var items = results[key];
+        if (!items || items.length === 0) return;
+        // 循环切换风格：当前第一 → 放到最后
+        var first = items.shift();
+        items.push(first);
+        results[key] = items;
+        // 更新显示
+        var card = btn.closest('.content-card');
+        var sections = card.querySelectorAll('.style-section');
+        items.forEach(function(item, i) {
+          if (sections[i]) {
+            sections[i].querySelector('.style-label').textContent = item.label;
+            var textEl = sections[i].querySelector('.style-text');
+            if (textEl) textEl.textContent = item.text;
+          }
+        });
+        self.showToast('已切换语气');
+      });
+    });
+
+    // 更像朋友圈
+    container.querySelectorAll('.card-btn-moments').forEach(function(btn) {
+      var key = btn.dataset.cardKey;
+      btn._origText = '更像朋友圈';
+      btn.addEventListener('click', function() {
+        var items = results[key];
+        if (!items || !items[0]) return;
+        var optimized = Optimizer._toMoments(items[0].text);
+        var card = btn.closest('.content-card');
+        var firstSection = card.querySelector('.style-section');
+        if (firstSection) {
+          var textEl = firstSection.querySelector('.style-text');
+          if (textEl) { textEl.textContent = optimized; items[0].text = optimized; }
+        }
+        self.showToast('已调整为朋友圈风格');
+      });
+    });
+
+    // 更像小红书
+    container.querySelectorAll('.card-btn-xhs').forEach(function(btn) {
+      var key = btn.dataset.cardKey;
+      btn._origText = '更像小红书';
+      btn.addEventListener('click', function() {
+        var items = results[key];
+        if (!items || !items[0]) return;
+        var optimized = Optimizer._toXHS(items[0].text);
+        var card = btn.closest('.content-card');
+        var firstSection = card.querySelector('.style-section');
+        if (firstSection) {
+          var textEl = firstSection.querySelector('.style-text');
+          if (textEl) { textEl.textContent = optimized; items[0].text = optimized; }
+        }
+        self.showToast('已调整为小红书风格');
+      });
+    });
+
+    // 加招生引导
+    container.querySelectorAll('.card-btn-cta').forEach(function(btn) {
+      var key = btn.dataset.cardKey;
+      btn._origText = '加招生引导';
+      btn.addEventListener('click', function() {
+        var items = results[key];
+        if (!items || !items[0]) return;
+        var optimized = Optimizer._toConversion(items[0].text);
+        var card = btn.closest('.content-card');
+        var firstSection = card.querySelector('.style-section');
+        if (firstSection) {
+          var textEl = firstSection.querySelector('.style-text');
+          if (textEl) { textEl.textContent = optimized; items[0].text = optimized; }
+        }
+        self.showToast('已添加招生引导');
+      });
+    });
+
+    // 去硬广
+    container.querySelectorAll('.card-btn-soft').forEach(function(btn) {
+      var key = btn.dataset.cardKey;
+      btn._origText = '去硬广';
+      btn.addEventListener('click', function() {
+        var items = results[key];
+        if (!items || !items[0]) return;
+        var optimized = Optimizer.removeHardSell(items[0].text);
+        var card = btn.closest('.content-card');
+        var firstSection = card.querySelector('.style-section');
+        if (firstSection) {
+          var textEl = firstSection.querySelector('.style-text');
+          if (textEl) { textEl.textContent = optimized; items[0].text = optimized; }
+        }
+        self.showToast('已去除硬广感');
       });
     });
   },
 
-  /* ---- Optimize ---- */
+  /* ---- 文案工具：优化 ---- */
   bindOptimize: function() {
     var self = this;
     document.getElementById('btnOptimize').addEventListener('click', function() {
       var text = document.getElementById('originalText').value.trim();
-      if (!text) {
-        self.showToast('请先粘贴待优化的文案');
-        return;
-      }
+      if (!text) { self.showToast('请先粘贴待优化的文案'); return; }
       var checked = document.querySelectorAll('#optimizeDirections input:checked');
-      if (checked.length === 0) {
-        self.showToast('请至少选择一个优化方向');
-        return;
-      }
+      if (checked.length === 0) { self.showToast('请至少选择一个优化方向'); return; }
       var directions = [];
       checked.forEach(function(cb) { directions.push(cb.value); });
       var result = Optimizer.optimize(text, directions);
@@ -1097,19 +1435,135 @@ var UI = {
       resultDiv.style.display = 'block';
       textDiv.textContent = result;
 
-      // 绑定 copy
       var copyBtn = resultDiv.querySelector('[data-copy-target]');
-      copyBtn.onclick = function() {
-        self.copyText(result, copyBtn);
-      };
+      copyBtn._origText = '复制';
+      copyBtn.onclick = function() { self.copyText(result, copyBtn); };
 
       resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   },
 
-  /* ---- History ---- */
+  /* ---- 作品转文案 ---- */
+  bindArtworkGenerate: function() {
+    var self = this;
+    document.getElementById('btnArtworkGenerate').addEventListener('click', function() { self.doArtworkGenerate(); });
+    document.getElementById('btnArtworkRegenerate').addEventListener('click', function() { self.doArtworkGenerate(); });
+  },
+
+  collectArtworkData: function() {
+    return {
+      childAge: document.getElementById('childAge').value,
+      artworkCourseType: document.getElementById('artworkCourseType').value,
+      artworkTheme: document.getElementById('artworkTheme').value,
+      artworkHighlights: document.getElementById('artworkHighlights').value,
+      teacherComments: document.getElementById('teacherComments').value,
+      artworkHasCTA: document.getElementById('artworkHasCTA').checked ? 'yes' : '',
+      studioName: (Storage.getProfile().studioName || ''),
+      tone: '亲切',
+    };
+  },
+
+  doArtworkGenerate: function() {
+    var data = this.collectArtworkData();
+    if (!data.artworkTheme.trim()) { this.showToast('请填写作品主题'); return; }
+
+    var results = generateArtworkAll(data);
+    this.renderContentCards('artworkResultCards', results, 'artwork');
+
+    var summary = '';
+    if (results.parentFeedback && results.parentFeedback[0]) {
+      summary = results.parentFeedback[0].text.replace(/\n/g, ' ').substring(0, 80);
+    }
+    Storage.addHistory({ time: Date.now(), type: 'artwork', courseName: data.artworkTheme, summary: summary, results: results });
+
+    document.getElementById('artworkEmpty').style.display = 'none';
+    document.getElementById('artworkResults').style.display = 'block';
+    document.getElementById('artworkResults').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  },
+
+  /* ---- 品牌档案 ---- */
+  bindProfile: function() {
+    var self = this;
+    document.getElementById('btnSaveProfile').addEventListener('click', function() {
+      var data = {
+        studioName: document.getElementById('pfStudioName').value,
+        contact: document.getElementById('pfContact').value,
+        address: document.getElementById('pfAddress').value,
+        mainCourses: document.getElementById('pfMainCourses').value,
+        ageRange: document.getElementById('pfAgeRange').value,
+        teachers: document.getElementById('pfTeachers').value,
+        philosophy: document.getElementById('pfPhilosophy').value,
+        features: document.getElementById('pfFeatures').value,
+        advantages: document.getElementById('pfAdvantages').value,
+        concerns: document.getElementById('pfConcerns').value,
+        area: document.getElementById('pfArea').value,
+        style: document.getElementById('pfStyle').value,
+      };
+      if (Storage.saveProfile(data)) {
+        self.loadProfileIntoForms();
+        document.getElementById('profileFeedback').textContent = '已保存';
+        setTimeout(function() { document.getElementById('profileFeedback').textContent = ''; }, 2000);
+      }
+    });
+
+    // 折叠/展开
+    document.getElementById('profileSectionToggle').addEventListener('click', function() {
+      var form = document.getElementById('profileForm');
+      var icon = document.getElementById('profileToggleIcon');
+      form.classList.toggle('collapsed');
+      icon.innerHTML = form.classList.contains('collapsed') ? '&#9654;' : '&#9660;';
+    });
+  },
+
+  loadProfileIntoForm: function() {
+    var p = Storage.getProfile();
+    if (!p.studioName && !p.contact) return; // 没保存过就跳过
+    if (p.studioName) { document.getElementById('pfStudioName').value = p.studioName || ''; }
+    if (p.contact)    { document.getElementById('pfContact').value = p.contact || ''; }
+    if (p.address)    { document.getElementById('pfAddress').value = p.address || ''; }
+    if (p.mainCourses){ document.getElementById('pfMainCourses').value = p.mainCourses || ''; }
+    if (p.ageRange)   { document.getElementById('pfAgeRange').value = p.ageRange || ''; }
+    if (p.teachers)   { document.getElementById('pfTeachers').value = p.teachers || ''; }
+    if (p.philosophy) { document.getElementById('pfPhilosophy').value = p.philosophy || ''; }
+    if (p.features)   { document.getElementById('pfFeatures').value = p.features || ''; }
+    if (p.advantages) { document.getElementById('pfAdvantages').value = p.advantages || ''; }
+    if (p.concerns)   { document.getElementById('pfConcerns').value = p.concerns || ''; }
+    if (p.area)       { document.getElementById('pfArea').value = p.area || ''; }
+    if (p.style)      { document.getElementById('pfStyle').value = p.style || ''; }
+  },
+
+  loadProfileIntoForms: function() {
+    this.loadProfileIntoForm();
+    var p = Storage.getProfile();
+    // 自动回填到生成表单
+    if (p.studioName && !document.getElementById('studioName').value) {
+      document.getElementById('studioName').value = p.studioName;
+    }
+    if (p.contact && !document.getElementById('contact').value) {
+      document.getElementById('contact').value = p.contact;
+    }
+    if (p.address && !document.getElementById('address').value) {
+      document.getElementById('address').value = p.address;
+    }
+    if (p.ageRange && !document.getElementById('ageRange').value) {
+      document.getElementById('ageRange').value = p.ageRange;
+    }
+  },
+
+  /* ---- 历史记录 ---- */
   bindHistory: function() {
     var self = this;
+    // 分类筛选
+    document.querySelectorAll('.filter-chip').forEach(function(chip) {
+      chip.addEventListener('click', function() {
+        document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+        this.classList.add('active');
+        self.currentHistoryFilter = this.dataset.filter;
+        self.renderHistory();
+      });
+    });
+
+    // 清空
     document.getElementById('btnClearHistory').addEventListener('click', function() {
       if (confirm('确定要清空所有历史记录吗？')) {
         Storage.clearHistory();
@@ -1120,11 +1574,15 @@ var UI = {
   },
 
   renderHistory: function() {
-    var items = Storage.getHistory();
-    var container = document.getElementById('historyList');
+    var allItems = Storage.getHistory();
+    var filter = this.currentHistoryFilter;
+    var items = allItems;
+    if (filter === 'scene') items = allItems.filter(function(i) { return i.type === 'scene'; });
+    if (filter === 'artwork') items = allItems.filter(function(i) { return i.type === 'artwork'; });
 
+    var container = document.getElementById('historyList');
     if (items.length === 0) {
-      container.innerHTML = '<div class="history-empty">暂无历史记录，快去生成第一条文案吧</div>';
+      container.innerHTML = '<div class="history-empty">暂无历史记录</div>';
       return;
     }
 
@@ -1132,45 +1590,52 @@ var UI = {
     var html = '';
     items.forEach(function(item, idx) {
       var d = new Date(item.time);
-      var timeStr = d.getFullYear() + '-' +
-        String(d.getMonth() + 1).padStart(2, '0') + '-' +
-        String(d.getDate()).padStart(2, '0') + ' ' +
-        String(d.getHours()).padStart(2, '0') + ':' +
-        String(d.getMinutes()).padStart(2, '0');
+      var timeStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+
+      var isArtwork = item.type === 'artwork';
+      var typeClass = isArtwork ? 'type-artwork' : 'type-scene';
+      var typeLabel = isArtwork ? '作品转文案' : '场景生成';
 
       html += '<div class="history-item">';
       html += '<div class="history-item-header">';
       html += '<span class="history-time">' + timeStr + '</span>';
-      html += '<span class="history-scenario">' + self._escapeHTML(item.scenario) + '</span>';
+      html += '<span class="history-type ' + typeClass + '">' + typeLabel + '</span>';
       html += '</div>';
-      html += '<div class="history-course">' + self._escapeHTML(item.courseName) + '</div>';
+      html += '<div class="history-course">' + self._escapeHTML(item.courseName || item.scenario || '未命名') + '</div>';
       html += '<div class="history-summary">' + self._escapeHTML(item.summary) + '</div>';
       html += '<div class="history-item-actions">';
-      html += '<button class="btn btn-outline btn-sm" data-history-view="' + idx + '">查看详情</button>';
-      html += '<button class="btn btn-copy btn-sm" data-history-copy="' + idx + '">复制朋友圈文案</button>';
+      html += '<button class="btn btn-outline btn-xs" data-history-view="' + idx + '" data-filter="' + filter + '">查看详情</button>';
+      html += '<button class="btn btn-copy btn-xs" data-history-copy="' + idx + '" data-filter="' + filter + '">复制第一条</button>';
       html += '</div>';
       html += '</div>';
     });
 
     container.innerHTML = html;
 
-    // 绑定历史操作
     container.querySelectorAll('[data-history-view]').forEach(function(btn) {
       btn.addEventListener('click', function() {
-        var idx = parseInt(this.dataset.historyView);
-        var record = items[idx];
-        if (record && record.results) {
-          self.showHistoryDetail(record);
-        }
+        var f = this.dataset.filter;
+        var list = allItems;
+        if (f === 'scene') list = allItems.filter(function(i) { return i.type === 'scene'; });
+        if (f === 'artwork') list = allItems.filter(function(i) { return i.type === 'artwork'; });
+        var record = list[parseInt(this.dataset.historyView)];
+        if (record && record.results) self.showHistoryDetail(record);
       });
     });
 
     container.querySelectorAll('[data-history-copy]').forEach(function(btn) {
+      btn._origText = '复制第一条';
       btn.addEventListener('click', function() {
-        var idx = parseInt(this.dataset.historyCopy);
-        var record = items[idx];
-        if (record && record.results && record.results.moments && record.results.moments[0]) {
-          self.copyText(record.results.moments[0].text, this);
+        var f = this.dataset.filter;
+        var list = allItems;
+        if (f === 'scene') list = allItems.filter(function(i) { return i.type === 'scene'; });
+        if (f === 'artwork') list = allItems.filter(function(i) { return i.type === 'artwork'; });
+        var record = list[parseInt(this.dataset.historyCopy)];
+        if (record && record.results) {
+          var firstKey = Object.keys(record.results)[0];
+          if (firstKey && record.results[firstKey][0]) {
+            self.copyText(record.results[firstKey][0].text, this);
+          }
         }
       });
     });
@@ -1181,152 +1646,53 @@ var UI = {
     var overlay = document.createElement('div');
     overlay.className = 'modal-overlay';
 
+    var typeLabel = record.type === 'artwork' ? '作品转文案' : '场景生成';
     var html = '<div class="modal">';
     html += '<div class="modal-header">';
-    html += '<h3 class="modal-title">' + this._escapeHTML(record.courseName) + ' · ' + this._escapeHTML(record.scenario) + '</h3>';
+    html += '<h3 class="modal-title">' + self._escapeHTML(record.courseName || record.scenario || '') + ' · ' + typeLabel + '</h3>';
     html += '<button class="modal-close">&times;</button>';
     html += '</div>';
 
     var r = record.results;
-
-    if (r.moments && r.moments.length > 0) {
-      html += '<div class="result-card"><div class="card-label">朋友圈文案</div>';
-      r.moments.forEach(function(m) {
-        html += '<div class="style-section"><div class="style-label">' + m.label + '</div>';
-        html += '<div class="style-text">' + self._escapeHTML(m.text) + '</div></div>';
+    Object.keys(r).forEach(function(key) {
+      var items = r[key];
+      if (!items || items.length === 0) return;
+      html += '<div class="content-card">';
+      html += '<div class="card-label">' + key + '</div>';
+      items.forEach(function(m) {
+        if (typeof m === 'string') {
+          html += '<div class="style-text">' + self._escapeHTML(m) + '</div>';
+        } else {
+          html += '<div class="style-section"><div class="style-label">' + m.label + '</div>';
+          html += '<div class="style-text">' + self._escapeHTML(m.text) + '</div></div>';
+        }
       });
-      html += '<div class="card-footer"><button class="btn btn-copy btn-sm" data-modal-copy="moments">复制全部</button></div></div>';
-    }
-
-    if (r.xhsTitles && r.xhsTitles.length > 0) {
-      html += '<div class="result-card"><div class="card-label">小红书标题</div><div class="card-body xhs-titles">';
-      r.xhsTitles.forEach(function(t, i) {
-        html += '<div class="xhs-title-item"><span class="xhs-title-num">' + (i + 1) + '.</span>' + self._escapeHTML(t.text) + '</div>';
-      });
-      html += '</div><div class="card-footer"><button class="btn btn-copy btn-sm" data-modal-copy="titles">复制全部标题</button></div></div>';
-    }
-
-    if (r.xhsBody && r.xhsBody.length > 0) {
-      html += '<div class="result-card"><div class="card-label">小红书正文</div>';
-      r.xhsBody.forEach(function(m) {
-        html += '<div class="style-section"><div class="style-label">' + m.label + '</div>';
-        html += '<div class="style-text">' + self._escapeHTML(m.text) + '</div></div>';
-      });
-      html += '<div class="card-footer"><button class="btn btn-copy btn-sm" data-modal-copy="xhsbody">复制全部</button></div></div>';
-    }
-
-    if (r.parentNotice && r.parentNotice.length > 0) {
-      html += '<div class="result-card"><div class="card-label">家长群通知</div>';
-      r.parentNotice.forEach(function(m) {
-        html += '<div class="style-section"><div class="style-label">' + m.label + '</div>';
-        html += '<div class="style-text">' + self._escapeHTML(m.text) + '</div></div>';
-      });
-      html += '<div class="card-footer"><button class="btn btn-copy btn-sm" data-modal-copy="notice">复制全部</button></div></div>';
-    }
-
-    if (r.posterSlogans && r.posterSlogans.length > 0) {
-      html += '<div class="result-card"><div class="card-label">海报短句</div><div class="card-body poster-slogans">';
-      r.posterSlogans.forEach(function(s) {
-        html += '<div class="slogan-item">' + self._escapeHTML(s.text) + '</div>';
-      });
-      html += '</div><div class="card-footer"><button class="btn btn-copy btn-sm" data-modal-copy="slogans">复制全部</button></div></div>';
-    }
-
-    if (r.workShow && r.workShow.length > 0) {
-      html += '<div class="result-card"><div class="card-label">作品展示文案</div>';
-      r.workShow.forEach(function(m) {
-        html += '<div class="style-section"><div class="style-label">' + m.label + '</div>';
-        html += '<div class="style-text">' + self._escapeHTML(m.text) + '</div></div>';
-      });
-      html += '<div class="card-footer"><button class="btn btn-copy btn-sm" data-modal-copy="workshow">复制全部</button></div></div>';
-    }
-
+      html += '<div class="card-actions"><button class="btn btn-copy btn-xs" data-modal-copy="' + key + '">复制</button></div>';
+      html += '</div>';
+    });
     html += '</div>';
     overlay.innerHTML = html;
-
     document.body.appendChild(overlay);
 
-    // Close handlers
-    overlay.querySelector('.modal-close').addEventListener('click', function() {
-      document.body.removeChild(overlay);
-    });
-    overlay.addEventListener('click', function(e) {
-      if (e.target === overlay) document.body.removeChild(overlay);
-    });
+    overlay.querySelector('.modal-close').addEventListener('click', function() { document.body.removeChild(overlay); });
+    overlay.addEventListener('click', function(e) { if (e.target === overlay) document.body.removeChild(overlay); });
 
-    // Modal copy buttons
     overlay.querySelectorAll('[data-modal-copy]').forEach(function(btn) {
+      btn._origText = '复制';
       btn.addEventListener('click', function() {
-        var target = this.dataset.modalCopy;
-        var text = '';
-        switch (target) {
-          case 'moments':
-            text = r.moments.map(function(m) { return '【' + m.label + '】\n' + m.text; }).join('\n\n---\n\n');
-            break;
-          case 'titles':
-            text = r.xhsTitles.map(function(t, i) { return (i + 1) + '. ' + t.text; }).join('\n');
-            break;
-          case 'xhsbody':
-            text = r.xhsBody.map(function(m) { return '【' + m.label + '】\n' + m.text; }).join('\n\n---\n\n');
-            break;
-          case 'notice':
-            text = r.parentNotice.map(function(m) { return '【' + m.label + '】\n' + m.text; }).join('\n\n---\n\n');
-            break;
-          case 'slogans':
-            text = r.posterSlogans.map(function(s) { return s.text; }).join('\n');
-            break;
-          case 'workshow':
-            text = r.workShow.map(function(m) { return '【' + m.label + '】\n' + m.text; }).join('\n\n---\n\n');
-            break;
-        }
+        var k = this.dataset.modalCopy;
+        var items = r[k];
+        if (!items) return;
+        var text = items.map(function(m) { return typeof m === 'string' ? m : ('【' + m.label + '】\n' + m.text); }).join('\n\n---\n\n');
         self.copyText(text, this);
       });
     });
-  },
-
-  /* ---- Settings ---- */
-  bindSettings: function() {
-    var self = this;
-    document.getElementById('btnSaveSettings').addEventListener('click', function() {
-      var data = {
-        studioName: document.getElementById('setStudioName').value,
-        address: document.getElementById('setAddress').value,
-        contact: document.getElementById('setContact').value,
-        mainCourse: document.getElementById('setMainCourse').value,
-        feature: document.getElementById('setFeature').value,
-      };
-      if (Storage.saveSettings(data)) {
-        var fb = document.getElementById('settingsFeedback');
-        fb.textContent = '设置已保存';
-        fb.style.color = 'var(--secondary)';
-        setTimeout(function() { fb.textContent = ''; }, 2000);
-      }
-    });
-
-    document.getElementById('btnLoadSettingsToForm').addEventListener('click', function() {
-      self.loadSettingsIntoForm();
-      self.showToast('已应用到生成表单');
-      self.switchTab('generate');
-    });
-  },
-
-  loadSettingsIntoForm: function() {
-    var s = Storage.getSettings();
-    if (s.studioName) document.getElementById('studioName').value = s.studioName;
-    if (s.address) document.getElementById('address').value = s.address;
-    if (s.contact) document.getElementById('contact').value = s.contact;
-    // 这些是用户级覆盖，不覆盖用户已有的手动输入
-    if (s.studioName) document.getElementById('setStudioName').value = s.studioName;
-    if (s.address) document.getElementById('setAddress').value = s.address;
-    if (s.contact) document.getElementById('setContact').value = s.contact;
-    if (s.mainCourse) document.getElementById('setMainCourse').value = s.mainCourse;
-    if (s.feature) document.getElementById('setFeature').value = s.feature;
   },
 };
 
 
 // ==============================
-// 六、启动
+// 八、启动
 // ==============================
 
 document.addEventListener('DOMContentLoaded', function() {

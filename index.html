@@ -2,238 +2,416 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>画室招生文案生成器</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>画室招生运营助手</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- 顶部导航 -->
-  <header class="header">
-    <div class="header-inner">
-      <h1 class="logo">画室招生文案生成器</h1>
-      <nav class="nav-tabs" id="navTabs">
-        <button class="nav-tab active" data-tab="generate">生成文案</button>
-        <button class="nav-tab" data-tab="optimize">优化文案</button>
-        <button class="nav-tab" data-tab="history">历史记录</button>
-        <button class="nav-tab" data-tab="settings">设置</button>
-      </nav>
-    </div>
-  </header>
-
   <main class="main">
 
-    <!-- ==================== 生成文案页 ==================== -->
-    <section class="page active" id="page-generate">
-      <div class="generate-layout">
-        <!-- 左侧：输入表单 -->
-        <aside class="form-panel">
-          <h2 class="panel-title">填写信息，一键生成</h2>
+    <!-- ==================== 工作台 ==================== -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-title">画室招生运营助手</div>
 
-          <div class="form-group">
-            <label class="form-label" for="scenario">选择场景 <span class="required">*</span></label>
-            <select id="scenario" class="form-input">
-              <option value="">— 请选择场景 —</option>
-              <option value="春季班招生">春季班招生</option>
-              <option value="暑假班招生">暑假班招生</option>
-              <option value="寒假班招生">寒假班招生</option>
-              <option value="周末兴趣班">周末兴趣班</option>
-              <option value="试听课邀请">试听课邀请</option>
-              <option value="节日主题活动">节日主题活动</option>
-              <option value="学员作品展示">学员作品展示</option>
-              <option value="老带新活动">老带新活动</option>
-            </select>
-            <span class="form-hint">推荐先选场景，生成内容会自动调整侧重点</span>
-          </div>
+      <!-- 今日推荐 -->
+      <div class="dashboard-card" id="todayCard">
+        <div class="dash-card-icon">&#128197;</div>
+        <div class="dash-card-content">
+          <div class="dash-card-label">今天推荐发布</div>
+          <div class="dash-card-title" id="todayTheme">来生成今天的第一条文案吧</div>
+          <div class="dash-card-sub" id="todayPlatform"></div>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btnTodayGenerate">去生成</button>
+      </div>
 
-          <div class="form-group">
-            <label class="form-label" for="studioName">画室名称</label>
-            <input type="text" id="studioName" class="form-input" placeholder="例如：七彩童画画室" autocomplete="off">
-          </div>
+      <!-- 本周概览 -->
+      <div class="dashboard-card dashboard-stats">
+        <div class="stat-item">
+          <div class="stat-num" id="statGenerated">0</div>
+          <div class="stat-label">最近生成</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num" id="statLeads">0</div>
+          <div class="stat-label">待跟进线索</div>
+        </div>
+      </div>
 
-          <div class="form-group">
-            <label class="form-label" for="courseName">课程名称 <span class="required">*</span></label>
-            <input type="text" id="courseName" class="form-input" placeholder="例如：创意美术启蒙班" autocomplete="off">
-          </div>
+      <!-- 快捷操作 -->
+      <div class="quick-actions">
+        <button class="quick-btn" data-nav="generate">
+          <span class="quick-icon">&#9998;</span>
+          <span>生成文案</span>
+        </button>
+        <button class="quick-btn" data-nav="artwork">
+          <span class="quick-icon">&#127912;</span>
+          <span>作品转文案</span>
+        </button>
+        <button class="quick-btn quick-btn-disabled" disabled>
+          <span class="quick-icon">&#128100;</span>
+          <span>新增线索</span>
+          <span class="coming-soon">敬请期待</span>
+        </button>
+      </div>
 
-          <div class="form-row">
+      <!-- 最近生成 -->
+      <div class="dashboard-card" id="recentCard">
+        <div class="dash-card-header">
+          <span class="dash-card-label">&#128221; 最近生成的文案</span>
+          <button class="btn btn-ghost btn-sm" data-nav="profile">查看全部</button>
+        </div>
+        <div class="recent-list" id="recentList">
+          <div class="recent-empty">还没有生成过文案，去试试吧</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 文案工具 ==================== -->
+    <section class="page" id="page-generate">
+      <!-- 子 Tab -->
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-subtab="gen-scene">场景生成</button>
+        <button class="sub-tab" data-subtab="gen-optimize">文案优化</button>
+      </div>
+
+      <!-- 子页：场景生成 -->
+      <div class="sub-page active" id="sub-gen-scene">
+        <div class="generate-layout">
+          <div class="form-panel">
             <div class="form-group">
-              <label class="form-label" for="ageRange">适合年龄</label>
-              <input type="text" id="ageRange" class="form-input" placeholder="例如：4-12 岁" autocomplete="off">
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="courseType">课程类型</label>
-              <select id="courseType" class="form-input">
-                <option value="">— 请选择 —</option>
-                <option value="儿童画">儿童画</option>
-                <option value="素描">素描</option>
-                <option value="水彩">水彩</option>
-                <option value="创意美术">创意美术</option>
-                <option value="艺考">艺考</option>
-                <option value="国画">国画</option>
-                <option value="油画">油画</option>
-                <option value="书法">书法</option>
-                <option value="陶艺">陶艺 / 手工</option>
+              <label class="form-label" for="scenario">选择场景 <span class="required">*</span></label>
+              <select id="scenario" class="form-input">
+                <option value="">— 请选择场景 —</option>
+                <option value="春季班招生">春季班招生</option>
+                <option value="暑假班招生">暑假班招生</option>
+                <option value="寒假班招生">寒假班招生</option>
+                <option value="周末兴趣班">周末兴趣班</option>
+                <option value="试听课邀请">试听课邀请</option>
+                <option value="节日主题活动">节日主题活动</option>
+                <option value="学员作品展示">学员作品展示</option>
+                <option value="老带新活动">老带新活动</option>
               </select>
             </div>
+
+            <div class="form-group">
+              <label class="form-label" for="studioName">画室名称</label>
+              <input type="text" id="studioName" class="form-input" placeholder="例如：七彩童画画室" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="courseName">课程名称 <span class="required">*</span></label>
+              <input type="text" id="courseName" class="form-input" placeholder="例如：创意美术启蒙班" autocomplete="off">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="ageRange">适合年龄</label>
+                <input type="text" id="ageRange" class="form-input" placeholder="例如：4-12 岁" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="courseType">课程类型</label>
+                <select id="courseType" class="form-input">
+                  <option value="">— 请选择 —</option>
+                  <option value="儿童画">儿童画</option>
+                  <option value="素描">素描</option>
+                  <option value="水彩">水彩</option>
+                  <option value="创意美术">创意美术</option>
+                  <option value="艺考">艺考</option>
+                  <option value="国画">国画</option>
+                  <option value="油画">油画</option>
+                  <option value="书法">书法</option>
+                  <option value="陶艺">陶艺 / 手工</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="highlights">课程亮点</label>
+              <textarea id="highlights" class="form-input form-textarea" rows="2" placeholder="例如：小班教学，每班不超过 8 人"></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="schedule">上课时间</label>
+                <input type="text" id="schedule" class="form-input" placeholder="例如：周六/日 9:00-11:00" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="price">价格 / 优惠</label>
+                <input type="text" id="price" class="form-input" placeholder="例如：原价2980 现价1980" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="address">画室地址</label>
+                <input type="text" id="address" class="form-input" placeholder="例如：望京 SOHO T3 1506" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact">联系方式</label>
+                <input type="text" id="contact" class="form-input" placeholder="例如：王老师 138xxxx8888" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="form-group form-toggle-group">
+              <label class="toggle">
+                <input type="checkbox" id="freeTrial">
+                <span class="toggle-slider"></span>
+                <span class="toggle-text">支持免费试听课</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">语气风格</label>
+              <div class="tone-options" id="toneOptions">
+                <label class="tone-chip"><input type="radio" name="tone" value="亲切" checked> 亲切</label>
+                <label class="tone-chip"><input type="radio" name="tone" value="专业"> 专业</label>
+                <label class="tone-chip"><input type="radio" name="tone" value="活泼"> 活泼</label>
+                <label class="tone-chip"><input type="radio" name="tone" value="高级"> 高级</label>
+                <label class="tone-chip"><input type="radio" name="tone" value="紧迫感强"> 紧迫感强</label>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="btnGenerate">生成文案</button>
+          </div>
+
+          <!-- 结果区 -->
+          <div class="result-panel" id="resultPanel">
+            <div class="result-empty" id="resultEmpty">
+              <div class="empty-icon">&#9998;</div>
+              <p>填写左侧信息后点击"生成文案"</p>
+              <p class="empty-sub">每种文案都支持复制全文、短版、换语气、加招生引导</p>
+            </div>
+            <div class="result-content" id="resultContent" style="display:none;">
+              <div class="result-header">
+                <h2>生成结果</h2>
+                <button class="btn btn-outline btn-sm" id="btnRegenerate">重新生成</button>
+              </div>
+              <div id="resultCards"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 子页：文案优化 -->
+      <div class="sub-page" id="sub-gen-optimize">
+        <div class="optimize-layout">
+          <div class="form-group">
+            <label class="form-label" for="originalText">待优化的文案</label>
+            <textarea id="originalText" class="form-input form-textarea" rows="5" placeholder="把需要优化的文案粘贴到这里..."></textarea>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="highlights">课程亮点</label>
-            <textarea id="highlights" class="form-input form-textarea" rows="3" placeholder="例如：小班教学，每班不超过 8 人&#10;专业美院毕业老师授课&#10;每节课完成一幅作品带回家"></textarea>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="schedule">上课时间</label>
-            <input type="text" id="schedule" class="form-input" placeholder="例如：每周六/日上午 9:00-11:00" autocomplete="off">
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="price">活动价格 / 优惠</label>
-            <input type="text" id="price" class="form-input" placeholder="例如：原价 2980，现价 1980 限时优惠" autocomplete="off">
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="address">画室地址</label>
-            <input type="text" id="address" class="form-input" placeholder="例如：朝阳区望京 SOHO T3 1506" autocomplete="off">
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="contact">联系方式</label>
-            <input type="text" id="contact" class="form-input" placeholder="例如：王老师 138xxxx8888" autocomplete="off">
-          </div>
-
-          <div class="form-group form-toggle-group">
-            <label class="form-label">是否支持免费试听</label>
-            <label class="toggle">
-              <input type="checkbox" id="freeTrial">
-              <span class="toggle-slider"></span>
-              <span class="toggle-text">支持免费试听课</span>
-            </label>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="tone">语气风格</label>
-            <div class="tone-options" id="toneOptions">
-              <label class="tone-chip"><input type="radio" name="tone" value="亲切" checked> 亲切</label>
-              <label class="tone-chip"><input type="radio" name="tone" value="专业"> 专业</label>
-              <label class="tone-chip"><input type="radio" name="tone" value="活泼"> 活泼</label>
-              <label class="tone-chip"><input type="radio" name="tone" value="高级"> 高级</label>
-              <label class="tone-chip"><input type="radio" name="tone" value="紧迫感强"> 紧迫感强</label>
+            <label class="form-label">优化方向（可多选）</label>
+            <div class="chip-group" id="optimizeDirections">
+              <label class="chip"><input type="checkbox" value="朋友圈"> 更适合朋友圈</label>
+              <label class="chip"><input type="checkbox" value="小红书"> 更适合小红书</label>
+              <label class="chip"><input type="checkbox" value="亲切"> 更亲切</label>
+              <label class="chip"><input type="checkbox" value="专业"> 更专业</label>
+              <label class="chip"><input type="checkbox" value="更短"> 更短</label>
+              <label class="chip"><input type="checkbox" value="招生转化"> 更有招生转化感</label>
             </div>
           </div>
 
-          <button class="btn btn-primary btn-block" id="btnGenerate">生成文案</button>
-        </aside>
+          <button class="btn btn-primary" id="btnOptimize">优化文案</button>
 
-        <!-- 右侧：结果区 -->
-        <section class="result-panel" id="resultPanel">
-          <div class="result-empty" id="resultEmpty">
-            <div class="empty-icon">&#9998;</div>
-            <p>填写左侧信息后<br>点击"生成文案"按钮</p>
-            <p class="empty-sub">将生成朋友圈、小红书、家长群等<br>多种文案，每一种都支持一键复制</p>
-          </div>
-          <div class="result-content" id="resultContent" style="display:none;">
-            <div class="result-header">
-              <h2>生成结果</h2>
-              <button class="btn btn-outline btn-sm" id="btnRegenerate">重新生成</button>
+          <div class="optimize-result" id="optimizeResult" style="display:none;">
+            <div class="content-card">
+              <div class="card-label">优化结果</div>
+              <div class="card-body" id="optimizedText"></div>
+              <div class="card-actions">
+                <button class="btn btn-copy btn-sm" data-copy-target="optimizedText">复制</button>
+              </div>
             </div>
-            <div id="resultCards"></div>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <!-- ==================== 优化文案页 ==================== -->
-    <section class="page" id="page-optimize">
-      <div class="optimize-layout">
-        <h2 class="panel-title">粘贴文案，一键优化</h2>
-
-        <div class="form-group">
-          <label class="form-label" for="originalText">待优化的文案</label>
-          <textarea id="originalText" class="form-input form-textarea" rows="6" placeholder="把需要优化的文案粘贴到这里..."></textarea>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">优化方向（可多选）</label>
-          <div class="chip-group" id="optimizeDirections">
-            <label class="chip"><input type="checkbox" value="朋友圈"> 更适合朋友圈</label>
-            <label class="chip"><input type="checkbox" value="小红书"> 更适合小红书</label>
-            <label class="chip"><input type="checkbox" value="亲切"> 更亲切</label>
-            <label class="chip"><input type="checkbox" value="专业"> 更专业</label>
-            <label class="chip"><input type="checkbox" value="更短"> 更短</label>
-            <label class="chip"><input type="checkbox" value="招生转化"> 更有招生转化感</label>
-          </div>
-        </div>
-
-        <button class="btn btn-primary" id="btnOptimize">优化文案</button>
-
-        <div class="optimize-result" id="optimizeResult" style="display:none;">
-          <div class="result-card">
-            <div class="card-label">优化结果</div>
-            <div class="card-body" id="optimizedText"></div>
-            <button class="btn btn-copy btn-sm" data-copy-target="optimizedText">复制</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 历史记录页 ==================== -->
-    <section class="page" id="page-history">
-      <div class="history-layout">
-        <div class="history-header">
-          <h2 class="panel-title">历史记录</h2>
-          <button class="btn btn-outline btn-sm" id="btnClearHistory">清空记录</button>
+    <!-- ==================== 作品转文案 ==================== -->
+    <section class="page" id="page-artwork">
+      <div class="page-title">作品转文案</div>
+      <p class="form-hint">输入学生作品信息和你的点评，生成发给家长的话术和宣传文案</p>
+
+      <div class="form-panel">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="childAge">孩子年龄</label>
+            <input type="text" id="childAge" class="form-input" placeholder="例如：6 岁" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="artworkCourseType">课程类型</label>
+            <select id="artworkCourseType" class="form-input">
+              <option value="">— 请选择 —</option>
+              <option value="儿童画">儿童画</option>
+              <option value="素描">素描</option>
+              <option value="水彩">水彩</option>
+              <option value="创意美术">创意美术</option>
+              <option value="国画">国画</option>
+              <option value="油画">油画</option>
+              <option value="书法">书法</option>
+              <option value="陶艺">陶艺 / 手工</option>
+            </select>
+          </div>
         </div>
-        <p class="form-hint">最多保存最近 10 条生成记录</p>
+
+        <div class="form-group">
+          <label class="form-label" for="artworkTheme">作品主题</label>
+          <input type="text" id="artworkTheme" class="form-input" placeholder="例如：春天的花园、我家的小猫" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="artworkHighlights">作品亮点</label>
+          <textarea id="artworkHighlights" class="form-input form-textarea" rows="2" placeholder="例如：色彩搭配很大胆，构图很有想法，细节处理很细腻"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="teacherComments">老师原始点评</label>
+          <textarea id="teacherComments" class="form-input form-textarea" rows="3" placeholder="例如：小明这节课特别专注，用色比之前大胆了很多，画面里有故事感。他画的是自己和妈妈在公园里喂鸽子，鸽子形态各异，很有观察力。"></textarea>
+        </div>
+
+        <div class="form-group form-toggle-group">
+          <label class="toggle">
+            <input type="checkbox" id="artworkHasCTA">
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">文案末尾加入招生引导</span>
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btnArtworkGenerate">生成文案</button>
+      </div>
+
+      <!-- 作品转文案结果 -->
+      <div class="artwork-results" id="artworkResults" style="display:none;">
+        <div class="result-header">
+          <h2>生成结果</h2>
+          <button class="btn btn-outline btn-sm" id="btnArtworkRegenerate">重新生成</button>
+        </div>
+        <div id="artworkResultCards"></div>
+      </div>
+      <div class="result-empty" id="artworkEmpty">
+        <div class="empty-icon">&#127912;</div>
+        <p>填写作品信息后点击"生成文案"</p>
+        <p class="empty-sub">会生成家长反馈、朋友圈展示、小红书案例等</p>
+      </div>
+    </section>
+
+    <!-- ==================== 我的 ==================== -->
+    <section class="page" id="page-profile">
+      <div class="page-title">我的</div>
+
+      <!-- 品牌档案 -->
+      <div class="profile-section">
+        <h3 class="section-title" id="profileSectionToggle" style="cursor:pointer;">
+          品牌档案
+          <span class="section-toggle-icon" id="profileToggleIcon">&#9660;</span>
+        </h3>
+        <div class="profile-form" id="profileForm">
+          <p class="form-hint">这些信息会影响每次文案生成的内容和风格</p>
+
+          <h4 class="subsection-title">基础信息</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="pfStudioName">画室名称</label>
+              <input type="text" id="pfStudioName" class="form-input" placeholder="你的画室名称" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pfContact">联系方式</label>
+              <input type="text" id="pfContact" class="form-input" placeholder="电话/微信" autocomplete="off">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pfAddress">画室地址</label>
+            <input type="text" id="pfAddress" class="form-input" placeholder="详细地址" autocomplete="off">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="pfMainCourses">主营课程</label>
+              <input type="text" id="pfMainCourses" class="form-input" placeholder="例如：儿童创意美术、素描基础" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pfAgeRange">适合年龄</label>
+              <input type="text" id="pfAgeRange" class="form-input" placeholder="例如：3-15 岁" autocomplete="off">
+            </div>
+          </div>
+
+          <h4 class="subsection-title">教学特色</h4>
+          <div class="form-group">
+            <label class="form-label" for="pfTeachers">老师介绍</label>
+            <textarea id="pfTeachers" class="form-input form-textarea" rows="2" placeholder="例如：主教老师毕业于中国美术学院，有 8 年少儿美术教学经验"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pfPhilosophy">教学理念</label>
+            <textarea id="pfPhilosophy" class="form-input form-textarea" rows="2" placeholder="例如：我们不教孩子怎么画，我们帮孩子看见自己眼中的世界"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pfFeatures">课程特色</label>
+            <textarea id="pfFeatures" class="form-input form-textarea" rows="2" placeholder="例如：小班制教学，每班不超过 8 人；每节课完成一幅完整作品带回家"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pfAdvantages">画室优势</label>
+            <textarea id="pfAdvantages" class="form-input form-textarea" rows="2" placeholder="例如：全职教师团队、系统化课程体系、定期举办学员画展、考级辅导"></textarea>
+          </div>
+
+          <h4 class="subsection-title">招生运营</h4>
+          <div class="form-group">
+            <label class="form-label" for="pfConcerns">常见家长顾虑</label>
+            <textarea id="pfConcerns" class="form-input form-textarea" rows="2" placeholder="例如：孩子坐不住怎么办、没基础能学吗、学多久能看到效果"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="pfArea">招生区域</label>
+              <input type="text" id="pfArea" class="form-input" placeholder="例如：朝阳区望京周边 3 公里" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pfStyle">账号内容风格</label>
+              <input type="text" id="pfStyle" class="form-input" placeholder="例如：温暖佛系，不制造焦虑" autocomplete="off">
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="btnSaveProfile">保存品牌档案</button>
+          <span class="save-feedback" id="profileFeedback"></span>
+        </div>
+      </div>
+
+      <!-- 历史记录 -->
+      <div class="profile-section">
+        <h3 class="section-title">历史记录</h3>
+        <div class="history-filter">
+          <button class="filter-chip active" data-filter="all">全部</button>
+          <button class="filter-chip" data-filter="scene">场景生成</button>
+          <button class="filter-chip" data-filter="artwork">作品转文案</button>
+        </div>
         <div class="history-list" id="historyList">
-          <div class="history-empty">暂无历史记录，快去生成第一条文案吧</div>
+          <div class="history-empty">暂无历史记录</div>
         </div>
-      </div>
-    </section>
-
-    <!-- ==================== 设置页 ==================== -->
-    <section class="page" id="page-settings">
-      <div class="settings-layout">
-        <h2 class="panel-title">画室信息设置</h2>
-        <p class="form-hint">填写后自动保存到本地浏览器，下次打开无需重新填写。生成文案时会自动读取。</p>
-
-        <div class="form-group">
-          <label class="form-label" for="setStudioName">画室名称</label>
-          <input type="text" id="setStudioName" class="form-input" placeholder="你的画室名称" autocomplete="off">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="setAddress">画室地址</label>
-          <input type="text" id="setAddress" class="form-input" placeholder="详细地址" autocomplete="off">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="setContact">联系方式</label>
-          <input type="text" id="setContact" class="form-input" placeholder="电话/微信" autocomplete="off">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="setMainCourse">主营课程</label>
-          <input type="text" id="setMainCourse" class="form-input" placeholder="例如：儿童创意美术、素描基础" autocomplete="off">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="setFeature">画室特色</label>
-          <textarea id="setFeature" class="form-input form-textarea" rows="3" placeholder="例如：专注 3-12 岁儿童美术教育，小班制教学，每位孩子都能得到充分关注"></textarea>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn btn-primary" id="btnSaveSettings">保存设置</button>
-          <button class="btn btn-ghost" id="btnLoadSettingsToForm">应用到生成表单</button>
-        </div>
-        <p class="save-feedback" id="settingsFeedback"></p>
+        <button class="btn btn-ghost btn-sm" id="btnClearHistory" style="margin-top:8px;">清空记录</button>
       </div>
     </section>
 
   </main>
 
-  <!-- Toast 提示 -->
+  <!-- 底部导航 -->
+  <nav class="bottom-tabs" id="bottomTabs">
+    <button class="tab-item active" data-tab="dashboard">
+      <span class="tab-icon">&#127968;</span>
+      <span class="tab-label">工作台</span>
+    </button>
+    <button class="tab-item" data-tab="generate">
+      <span class="tab-icon">&#9998;</span>
+      <span class="tab-label">文案工具</span>
+    </button>
+    <button class="tab-item" data-tab="artwork">
+      <span class="tab-icon">&#127912;</span>
+      <span class="tab-label">作品转文案</span>
+    </button>
+    <button class="tab-item" data-tab="profile">
+      <span class="tab-icon">&#128100;</span>
+      <span class="tab-label">我的</span>
+    </button>
+  </nav>
+
+  <!-- Toast -->
   <div class="toast" id="toast">
     <span class="toast-text" id="toastText"></span>
   </div>
