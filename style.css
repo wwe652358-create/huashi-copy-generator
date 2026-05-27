@@ -982,6 +982,124 @@ select.form-input {
   margin-top: 8px;
 }
 
+/* ===== Lead Management ===== */
+.leads-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.leads-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+
+.leads-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lead-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.lead-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.lead-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lead-status {
+  font-size: 0.7rem;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-新咨询 { background: #FFF0EB; color: #F28C6B; }
+.status-已联系 { background: #EDF6F6; color: #4FA3A5; }
+.status-已约试听 { background: #EEF0FF; color: #6B7DB3; }
+.status-已试听 { background: #FEF3E2; color: #D4953A; }
+.status-已报名 { background: #E8F5E9; color: #4CAF50; }
+.status-暂不考虑 { background: #F5F5F5; color: #999; }
+
+.lead-meta {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lead-meta span {
+  white-space: nowrap;
+}
+
+.lead-followup {
+  font-size: 0.75rem;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.lead-card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Lead Detail Modal */
+.lead-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.lead-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.lead-detail-item span:last-child {
+  font-size: 0.9rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.lead-detail-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
 /* ===== Toast ===== */
 .toast {
   position: fixed;

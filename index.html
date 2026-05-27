@@ -55,10 +55,9 @@
           <span class="quick-icon">&#127912;</span>
           <span>作品转文案</span>
         </button>
-        <button class="quick-btn quick-btn-disabled" disabled>
+        <button class="quick-btn" data-nav="leads">
           <span class="quick-icon">&#128100;</span>
           <span>新增线索</span>
-          <span class="coming-soon">敬请期待</span>
         </button>
       </div>
 
@@ -396,6 +395,113 @@
       </div>
     </section>
 
+    <!-- ==================== 线索管理 ==================== -->
+    <section class="page" id="page-leads">
+      <div class="page-title">线索管理</div>
+      <p class="form-hint">记录每位咨询家长的信息，跟进招生转化</p>
+
+      <!-- 操作栏 -->
+      <div class="leads-toolbar">
+        <div class="leads-filter" id="leadsFilter">
+          <button class="filter-chip active" data-lead-filter="all">全部</button>
+          <button class="filter-chip" data-lead-filter="新咨询">新咨询</button>
+          <button class="filter-chip" data-lead-filter="已联系">已联系</button>
+          <button class="filter-chip" data-lead-filter="已约试听">已约试听</button>
+          <button class="filter-chip" data-lead-filter="已试听">已试听</button>
+          <button class="filter-chip" data-lead-filter="已报名">已报名</button>
+          <button class="filter-chip" data-lead-filter="暂不考虑">暂不考虑</button>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btnAddLead">+ 新增线索</button>
+      </div>
+
+      <!-- 线索列表 -->
+      <div class="leads-list" id="leadsList">
+        <div class="history-empty">暂无咨询线索，文案发出后有家长咨询就来这里记录</div>
+      </div>
+    </section>
+
+    <!-- 线索表单弹窗 -->
+    <div class="modal-overlay" id="leadFormModal" style="display:none;">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 class="modal-title" id="leadFormTitle">新增线索</h3>
+          <button class="modal-close" id="closeLeadModal">&times;</button>
+        </div>
+        <form id="leadForm">
+          <input type="hidden" id="leadId">
+          <div class="form-group">
+            <label class="form-label" for="leadName">家长姓名 <span class="required">*</span></label>
+            <input type="text" id="leadName" class="form-input" placeholder="例如：李明妈妈" required autocomplete="off">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="leadChildAge">孩子年龄</label>
+              <input type="text" id="leadChildAge" class="form-input" placeholder="例如：6 岁" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="leadSource">咨询来源</label>
+              <select id="leadSource" class="form-input">
+                <option value="">— 请选择 —</option>
+                <option value="朋友圈">朋友圈</option>
+                <option value="小红书">小红书</option>
+                <option value="朋友介绍">朋友介绍</option>
+                <option value="路过">路过</option>
+                <option value="其他">其他</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="leadCourse">咨询课程</label>
+            <input type="text" id="leadCourse" class="form-input" placeholder="例如：创意美术启蒙班" autocomplete="off">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="leadStatus">当前状态</label>
+              <select id="leadStatus" class="form-input">
+                <option value="新咨询">新咨询</option>
+                <option value="已联系">已联系</option>
+                <option value="已约试听">已约试听</option>
+                <option value="已试听">已试听</option>
+                <option value="已报名">已报名</option>
+                <option value="暂不考虑">暂不考虑</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="leadFollowUp">下次跟进</label>
+              <input type="date" id="leadFollowUp" class="form-input">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="leadNotes">备注</label>
+            <textarea id="leadNotes" class="form-input form-textarea" rows="2" placeholder="沟通要点、家长关注的问题等"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">保存</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 线索详情弹窗 -->
+    <div class="modal-overlay" id="leadDetailModal" style="display:none;">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 class="modal-title" id="detailName"></h3>
+          <button class="modal-close" id="closeDetailLeadModal">&times;</button>
+        </div>
+        <div class="lead-detail-grid">
+          <div class="lead-detail-item"><span class="detail-label">孩子年龄</span><span id="detailChildAge"></span></div>
+          <div class="lead-detail-item"><span class="detail-label">咨询来源</span><span id="detailSource"></span></div>
+          <div class="lead-detail-item"><span class="detail-label">咨询课程</span><span id="detailCourse"></span></div>
+          <div class="lead-detail-item"><span class="detail-label">当前状态</span><span id="detailStatus"></span></div>
+          <div class="lead-detail-item"><span class="detail-label">下次跟进</span><span id="detailFollowUp"></span></div>
+          <div class="lead-detail-item" style="grid-column:1/-1;"><span class="detail-label">备注</span><span id="detailNotes"></span></div>
+        </div>
+        <div class="lead-detail-actions">
+          <button class="btn btn-outline btn-sm" id="btnEditFromDetail">编辑</button>
+          <button class="btn btn-ghost btn-sm" id="btnDeleteFromDetail">删除</button>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <!-- 底部导航 -->
@@ -412,8 +518,12 @@
       <span class="tab-icon">&#127912;</span>
       <span class="tab-label">作品转文案</span>
     </button>
-    <button class="tab-item" data-tab="profile">
+    <button class="tab-item" data-tab="leads">
       <span class="tab-icon">&#128100;</span>
+      <span class="tab-label">线索管理</span>
+    </button>
+    <button class="tab-item" data-tab="profile">
+      <span class="tab-icon">&#9881;</span>
       <span class="tab-label">我的</span>
     </button>
   </nav>

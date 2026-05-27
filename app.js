@@ -885,13 +885,82 @@ var Storage = {
 
   /* -- 线索占位计数 -- */
   getLeadsCount: function() {
-    return 0; // 第二批实现
+    return LeadManager.getPendingCount();
   },
 };
 
 
 // ==============================
-// 六、文案优化引擎（V1 保留）
+// 六、线索管理模块（基于 simple-contact 开源项目改编）
+// ==============================
+
+var LeadManager = {
+  getLeads: function() {
+    try {
+      var raw = localStorage.getItem('studio_leads');
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) { return []; }
+  },
+
+  saveLeads: function(leads) {
+    try {
+      localStorage.setItem('studio_leads', JSON.stringify(leads));
+    } catch (e) {}
+  },
+
+  addLead: function(lead) {
+    var leads = this.getLeads();
+    lead.id = leads.length ? leads[leads.length - 1].id + 1 : 1;
+    lead.createdAt = Date.now();
+    leads.push(lead);
+    this.saveLeads(leads);
+    return leads;
+  },
+
+  updateLead: function(id, data) {
+    var leads = this.getLeads();
+    var idx = -1;
+    for (var i = 0; i < leads.length; i++) {
+      if (leads[i].id === id) { idx = i; break; }
+    }
+    if (idx >= 0) {
+      leads[idx] = data;
+      leads[idx].id = id;
+      this.saveLeads(leads);
+    }
+    return leads;
+  },
+
+  deleteLead: function(id) {
+    var leads = this.getLeads().filter(function(l) { return l.id !== id; });
+    this.saveLeads(leads);
+    return leads;
+  },
+
+  getById: function(id) {
+    var leads = this.getLeads();
+    for (var i = 0; i < leads.length; i++) {
+      if (leads[i].id === id) return leads[i];
+    }
+    return null;
+  },
+
+  countByStatus: function(status) {
+    if (!status) return this.getLeads().length;
+    return this.getLeads().filter(function(l) { return l.status === status; }).length;
+  },
+
+  getPendingCount: function() {
+    var leads = this.getLeads();
+    return leads.filter(function(l) {
+      return l.status !== '已报名' && l.status !== '暂不考虑';
+    }).length;
+  },
+};
+
+
+// ==============================
+// 七、文案优化引擎（V1 保留）
 // ==============================
 
 var Optimizer = {
@@ -1013,7 +1082,7 @@ var Optimizer = {
 
 
 // ==============================
-// 七、UI 控制器（V2 重写）
+// 八、UI 控制器（V2 重写）
 // ==============================
 
 var UI = {
@@ -1027,6 +1096,7 @@ var UI = {
     this.bindGenerate();
     this.bindOptimize();
     this.bindArtworkGenerate();
+    this.bindLeads();
     this.bindProfile();
     this.bindHistory();
     this.bindQuickActions();
@@ -1106,7 +1176,7 @@ var UI = {
     // 顶部导航栏更新
     var backBtn = document.getElementById('topBackBtn');
     var titleEl = document.getElementById('topTitle');
-    var titles = { dashboard: '画室招生运营助手', generate: '文案工具', artwork: '作品转文案', profile: '我的' };
+    var titles = { dashboard: '画室招生运营助手', generate: '文案工具', artwork: '作品转文案', leads: '线索管理', profile: '我的' };
     titleEl.textContent = titles[name] || '画室招生运营助手';
 
     if (name === 'dashboard') {
@@ -1117,6 +1187,7 @@ var UI = {
     }
 
     if (name === 'dashboard') this.renderDashboard();
+    if (name === 'leads') this.renderLeads();
     if (name === 'profile') { this.loadProfileIntoForm(); this.renderHistory(); }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   },
@@ -1157,6 +1228,170 @@ var UI = {
     document.querySelectorAll('.sub-page').forEach(function(p) {
       p.classList.toggle('active', p.id === 'sub-' + name);
     });
+  },
+
+  /* ---- 线索管理 ---- */
+  bindLeads: function() {
+    var self = this;
+
+    // 打开新增弹窗
+    document.getElementById('btnAddLead').addEventListener('click', function() {
+      document.getElementById('leadFormTitle').textContent = '新增线索';
+      document.getElementById('leadId').value = '';
+      document.getElementById('leadForm').reset();
+      document.getElementById('leadFormModal').style.display = 'flex';
+    });
+
+    // 关闭弹窗
+    document.getElementById('closeLeadModal').addEventListener('click', function() {
+      document.getElementById('leadFormModal').style.display = 'none';
+    });
+    document.getElementById('leadFormModal').addEventListener('click', function(e) {
+      if (e.target === this) this.style.display = 'none';
+    });
+
+    // 保存线索
+    document.getElementById('leadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var id = document.getElementById('leadId').value;
+      var data = {
+        name: document.getElementById('leadName').value,
+        childAge: document.getElementById('leadChildAge').value,
+        source: document.getElementById('leadSource').value,
+        course: document.getElementById('leadCourse').value,
+        status: document.getElementById('leadStatus').value,
+        nextFollowUp: document.getElementById('leadFollowUp').value,
+        notes: document.getElementById('leadNotes').value,
+      };
+
+      if (!data.name.trim()) { self.showToast('请填写家长姓名'); return; }
+
+      if (id) {
+        data.id = parseInt(id);
+        LeadManager.updateLead(parseInt(id), data);
+      } else {
+        LeadManager.addLead(data);
+      }
+      document.getElementById('leadFormModal').style.display = 'none';
+      self.renderLeads();
+      self.showToast('线索已保存');
+    });
+
+    // 关闭详情弹窗
+    document.getElementById('closeDetailLeadModal').addEventListener('click', function() {
+      document.getElementById('leadDetailModal').style.display = 'none';
+    });
+    document.getElementById('leadDetailModal').addEventListener('click', function(e) {
+      if (e.target === this) this.style.display = 'none';
+    });
+
+    // 从详情编辑
+    document.getElementById('btnEditFromDetail').addEventListener('click', function() {
+      var id = parseInt(this._leadId);
+      var lead = LeadManager.getById(id);
+      if (lead) self.editLead(lead);
+      document.getElementById('leadDetailModal').style.display = 'none';
+    });
+
+    // 从详情删除
+    document.getElementById('btnDeleteFromDetail').addEventListener('click', function() {
+      var id = parseInt(this._leadId);
+      if (confirm('确定要删除这条线索吗？')) {
+        LeadManager.deleteLead(id);
+        document.getElementById('leadDetailModal').style.display = 'none';
+        self.renderLeads();
+        self.showToast('线索已删除');
+      }
+    });
+
+    // 状态筛选
+    document.querySelectorAll('[data-lead-filter]').forEach(function(chip) {
+      chip.addEventListener('click', function() {
+        document.querySelectorAll('[data-lead-filter]').forEach(function(c) { c.classList.remove('active'); });
+        this.classList.add('active');
+        self.renderLeads(this.dataset.leadFilter);
+      });
+    });
+  },
+
+  renderLeads: function(filter) {
+    filter = filter || 'all';
+    var leads = LeadManager.getLeads();
+    if (filter !== 'all') {
+      leads = leads.filter(function(l) { return l.status === filter; });
+    }
+
+    var container = document.getElementById('leadsList');
+    if (leads.length === 0) {
+      container.innerHTML = '<div class="history-empty">暂无咨询线索</div>';
+      return;
+    }
+
+    var self = this;
+    var html = '';
+    leads.forEach(function(lead) {
+      html += '<div class="lead-card">';
+      html += '<div class="lead-card-header">';
+      html += '<span class="lead-name">' + self._escapeHTML(lead.name) + '</span>';
+      html += '<span class="lead-status status-' + lead.status + '">' + lead.status + '</span>';
+      html += '</div>';
+      html += '<div class="lead-meta">';
+      if (lead.childAge) html += '<span>孩子：' + self._escapeHTML(lead.childAge) + '</span>';
+      if (lead.course) html += '<span>咨询：' + self._escapeHTML(lead.course) + '</span>';
+      if (lead.source) html += '<span>来源：' + lead.source + '</span>';
+      html += '</div>';
+      if (lead.nextFollowUp) {
+        html += '<div class="lead-followup">下次跟进：' + lead.nextFollowUp + '</div>';
+      }
+      html += '<div class="lead-card-actions">';
+      html += '<button class="btn btn-outline btn-xs" onclick="UI.viewLeadDetail(' + lead.id + ')">详情</button>';
+      html += '<button class="btn btn-ghost btn-xs" onclick="UI.editLeadById(' + lead.id + ')">编辑</button>';
+      html += '<button class="btn btn-ghost btn-xs" onclick="UI.deleteLeadById(' + lead.id + ')">删除</button>';
+      html += '</div>';
+      html += '</div>';
+    });
+    container.innerHTML = html;
+  },
+
+  editLead: function(lead) {
+    document.getElementById('leadFormTitle').textContent = '编辑线索';
+    document.getElementById('leadId').value = lead.id;
+    document.getElementById('leadName').value = lead.name || '';
+    document.getElementById('leadChildAge').value = lead.childAge || '';
+    document.getElementById('leadSource').value = lead.source || '';
+    document.getElementById('leadCourse').value = lead.course || '';
+    document.getElementById('leadStatus').value = lead.status || '新咨询';
+    document.getElementById('leadFollowUp').value = lead.nextFollowUp || '';
+    document.getElementById('leadNotes').value = lead.notes || '';
+    document.getElementById('leadFormModal').style.display = 'flex';
+  },
+
+  editLeadById: function(id) {
+    var lead = LeadManager.getById(id);
+    if (lead) UI.editLead(lead);
+  },
+
+  deleteLeadById: function(id) {
+    if (confirm('确定要删除这条线索吗？')) {
+      LeadManager.deleteLead(id);
+      UI.renderLeads();
+      UI.showToast('线索已删除');
+    }
+  },
+
+  viewLeadDetail: function(id) {
+    var lead = LeadManager.getById(id);
+    if (!lead) return;
+    document.getElementById('detailName').textContent = lead.name;
+    document.getElementById('detailChildAge').textContent = lead.childAge || '-';
+    document.getElementById('detailSource').textContent = lead.source || '-';
+    document.getElementById('detailCourse').textContent = lead.course || '-';
+    document.getElementById('detailStatus').textContent = lead.status;
+    document.getElementById('detailFollowUp').textContent = lead.nextFollowUp || '-';
+    document.getElementById('detailNotes').textContent = lead.notes || '-';
+    document.getElementById('btnEditFromDetail')._leadId = id;
+    document.getElementById('btnDeleteFromDetail')._leadId = id;
+    document.getElementById('leadDetailModal').style.display = 'flex';
   },
 
   /* ---- Dashboard ---- */
@@ -1717,7 +1952,7 @@ var UI = {
 
 
 // ==============================
-// 八、启动
+// 九、启动
 // ==============================
 
 document.addEventListener('DOMContentLoaded', function() {
